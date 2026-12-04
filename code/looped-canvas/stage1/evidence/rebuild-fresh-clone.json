@@ -1,0 +1,140 @@
+{
+ "schema": "atlas-lfc-rebuild/1",
+ "ok": true,
+ "members": {
+  "block": {
+   "equal": true,
+   "tensors": 141,
+   "tensors_equal": true,
+   "metadata_equal": true,
+   "tensors_differ": [],
+   "metadata_differ": [],
+   "build": {
+    "q1build_rc": 0,
+    "q1_is_ladder_v1": true,
+    "per_wire_equals_fixed": true,
+    "fix_only": true,
+    "parity_vs_q1": true,
+    "stored": 77,
+    "seconds": 3098.3
+   },
+   "seconds": 2964.5
+  },
+  "part": {
+   "equal": true,
+   "tensors": 30,
+   "tensors_equal": true,
+   "metadata_equal": true,
+   "tensors_differ": [],
+   "metadata_differ": [],
+   "build": {
+    "kind": "isa.peak.public.v3",
+    "width": 1632,
+    "heads": 102,
+    "parameters": 8424
+   },
+   "seconds": 0.4
+  },
+  "veto": {
+   "equal": true,
+   "tensors": 38,
+   "tensors_equal": true,
+   "metadata_equal": true,
+   "tensors_differ": [],
+   "metadata_differ": [],
+   "build": {
+    "deck": [
+     "isa/v1/val/s8",
+     "isa/v2/val/s8"
+    ],
+    "kat": [
+     "isa/v1/val/s8"
+    ],
+    "recorded_metadata": [
+     "block",
+     "source_veto_sha256"
+    ],
+    "recorded_tensors": {
+     "kat.0.soft": {
+      "values": 20504,
+      "differ": 14850,
+      "max_ulp": 1,
+      "argmax_equal": true
+     }
+    },
+    "note": "source_sha256 = the published part's file SHA-256 (the rebuilt part's content equals it)",
+    "part": "rebuilt"
+   },
+   "seconds": 725.1
+  },
+  "pv": {
+   "equal": true,
+   "tensors": 7,
+   "tensors_equal": true,
+   "metadata_equal": true,
+   "tensors_differ": [],
+   "metadata_differ": [],
+   "build": {
+    "recorded_metadata": [
+     "block",
+     "source"
+    ]
+   },
+   "seconds": 0.0
+  },
+  "sv": {
+   "equal": true,
+   "tensors": 1,
+   "tensors_equal": true,
+   "metadata_equal": true,
+   "tensors_differ": [],
+   "metadata_differ": [],
+   "build": {
+    "recorded_metadata": [
+     "stack",
+     "task"
+    ]
+   },
+   "seconds": 0.0
+  }
+ },
+ "runtime_files": 152,
+ "published": {
+  "block": {
+   "sha256": "0e29533b0baf9c4fb3b4649d9c98676a4bb6de68d69787a43b63d3674a9b9e5e",
+   "source": "exports"
+  },
+  "part": {
+   "sha256": "79e74457aeb266320f61b8023e6c2d59f0d263f0979d7c9f00df3e5caf76ee60",
+   "source": "exports"
+  },
+  "veto": {
+   "sha256": "3c1a86d62061e1b0c6d7b49a42c85e46536037715d687a512c1badf3980b16ef",
+   "source": "exports"
+  },
+  "pv": {
+   "sha256": "eea5accd3210fa0776be79a97b25315390b98f4a4e3f6a7e1704b089ab5d80af",
+   "source": "exports"
+  },
+  "sv": {
+   "sha256": "1ed9fc8fb6fb4c940afe8744324cbdd891cd6a718b14b99c2998bb4de7524bc3",
+   "source": "exports"
+  }
+ },
+ "versions": {
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.4"
+ },
+ "clone": {
+  "commit": "e5531ea8102245b2d9977e00bdb914b56ee353a7",
+  "source": "git bundle of the atlas commit before push",
+  "weights_in_clone": 0,
+  "rc": 0,
+  "wall_seconds": 3695.6,
+  "cpu_count": 5,
+  "affinity": 5,
+  "nets": "downloaded anonymously from Hugging Face at the pinned revision on the submit host"
+ }
+}

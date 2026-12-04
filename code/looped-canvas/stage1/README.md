@@ -48,6 +48,8 @@ It prints `OK` per member and `REBUILD PASS` in about an hour on one CPU core (t
 
 [`reproduce.py`](reproduce.py) reruns a fixed sample with the certification's unit code (`certfinal.py` in the runtime, [`a4c.py`](a4c.py) for bar 4): one G1 bin per frame, four A2 repair units (ISA and chase, blank and `start10`), bar 4 at ternary/shift/1701 on every frame, and the seven parity tiles. It compares them with the recorded certification tiles and the published joins in [`evidence/joins/`](evidence/joins/) (the selected records are in [`repro-ref.json`](repro-ref.json)). It prints `PASS` per task and `REPRODUCE PASS 20/20 tasks`.
 
+Fresh-clone receipts, both on CPU from a clone of commit `e5531ea8` with the five files downloaded anonymously at the pinned revision: [`evidence/rebuild-fresh-clone.json`](evidence/rebuild-fresh-clone.json) (`REBUILD PASS`, five of five members equal, 62 min on one core) and [`evidence/repro-fresh-clone.json`](evidence/repro-fresh-clone.json) (`REPRODUCE PASS 20/20`, 26 min with `--jobs 4`, 1.4 CPU-hours in total).
+
 ## Round trip
 
 Each member went archive → deployed loader → model rebuilt from the header alone (strict, `assign`) → fresh safetensors file → deployed loader again, on CPU, with the certification runtime. The [receipt](evidence/roundtrip.json) records the result.
@@ -73,3 +75,4 @@ The tensor payload hash and the tensor header are identical for every member. Th
 - [`evidence/role-groups.json`](evidence/role-groups.json): the 74 frame-local role groups of the 77 block gains and the 14 literal instances carried as row scales.
 - [`evidence/roundtrip.json`](evidence/roundtrip.json): the round trip and deck pass above.
 - [`evidence/joins/`](evidence/joins/): the G1, R and bar-4 unit joins that `reproduce.py` compares against.
+- [`evidence/rebuild-fresh-clone.json`](evidence/rebuild-fresh-clone.json), [`evidence/repro-fresh-clone.json`](evidence/repro-fresh-clone.json): the fresh-clone rebuild and reproduce runs above.
