@@ -28,7 +28,7 @@ From the atlas `code/` directory, with CPU PyTorch, NumPy, safetensors and `hugg
 python looped-canvas/stage1/deck.py --out deck.json
 ```
 
-[`deck.py`](deck.py) verifies the runtime's file list, fetches any missing member at the pinned revision (anonymous), checks every SHA-256, installs the whole stack on one block and reruns the seven certification parity tiles (three clean tiles; prompt, twin, gate and segment firing tiles) from a blank canvas past the recovery deadline. It passes when the argmax ids at every tick, the row tokens and every veto counter equal the recorded reference and every firing tile fired. It is a parity check of the shipped files and runtime; it does not rerun the gates. The [fresh-clone receipt](evidence/deck-fresh-clone.json) records one run.
+[`deck.py`](deck.py) verifies the runtime's file list, fetches any missing member at the pinned revision (anonymous), checks every SHA-256, installs the whole stack on one block and reruns the seven certification parity tiles (three clean tiles; prompt, twin, gate and segment firing tiles) from a blank canvas past the recovery deadline. It passes when the argmax ids at every tick, the row tokens and every veto counter equal the recorded reference and every firing tile fired. It is a parity check of the shipped files and runtime; it does not rerun the gates. The [fresh-clone receipt](evidence/deck-fresh-clone.json) records one pass on CPU from a fresh clone of commit `8e2f87ae`, with the five files downloaded anonymously from the pinned revision (the batch machine itself had no Hub access, so the download ran beside it): 7 of 7 tiles equal, each firing tile fired 224 times.
 
 ## Round trip
 
