@@ -145,7 +145,7 @@ def main():
             raise ValueError('multipart export requires its certified deployment codec (lfc/release_codec.py)')
         kit = 'kits/' + digest(lock)[:16]; (dst/'kits').mkdir(); source.rename(dst/kit)
         put(dst/kit/'files.json', lock)
-        tools = ('load.py','test_roundtrip.py','reproduce.py')
+        tools = ('load.py','test_roundtrip.py')
         program_dir = HERE/'tools' if (HERE/'tools/load.py').is_file() else HERE
         for f in tools:
             put(dst/f, (program_dir/f).read_bytes())

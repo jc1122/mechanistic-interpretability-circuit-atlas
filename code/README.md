@@ -24,7 +24,7 @@ Run from this folder.
 | [compare-counts](../entries/compare-counts.md) | `python run.py atlas --task compare_counts --frac 0.4 --seeds 0 1 2 3 4 5 6 7 8 9` |
 | [open-bracket-count](../entries/open-bracket-count.md) | `python run.py atlas --task open_count --frac 0.8 --seeds 0 1 2 3 4 5 6 7 8 9` |
 | [base-conversion](../entries/base-conversion.md) | `python run.py convert check`, then `python run.py convert --variant hex2bin --fmt A --rung part --seeds 0 1 2 3 4 5 6 7 8 9` |
-| [Looped canvas](../entries/looped-canvas.md) | `python looped-canvas/stage1/deck.py` (the certified stack's seven parity tiles against the certification reference; fetches the weights from Hugging Face; not a rerun of the gates); see the [package](looped-canvas/README.md) |
+| [Looped canvas](../entries/looped-canvas.md) | `python looped-canvas/stage1/deck.py` (seven parity tiles; fetches the weights from Hugging Face), `python looped-canvas/stage1/rebuild.py` (the five files rebuilt from source and compared bit for bit, about 1 h), `python looped-canvas/stage1/reproduce.py --jobs 4` (a fixed certification sample, about 25 min on CPU); see the [package](looped-canvas/README.md) |
 | [METHODS §10](../METHODS.md#10-estimating-a-networks-accuracy-with-rank-coordinate-randomised-quasi-monte-carlo) | `python -m unittest test_rank_rqmc`, then `python rank_rqmc.py reproduce` (one row of Table 10.4 at reduced budget) |
 
 Controls (`--kind random --probe`, `--kind scalar`) and the other fractions or variants are listed in Section 2.4 (Reproduction) of

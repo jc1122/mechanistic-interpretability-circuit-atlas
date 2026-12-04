@@ -11,7 +11,7 @@ The same block can reverse a string, follow pointers or execute a register progr
 | Closed form status | None for the learned solutions under the [atlas acceptance rule](../GLOSSARY.md#verifying-a-circuit); the deployed block is specified by construction |
 | Status | Certified stack: solved at the stage-1 grade (12 of 12 skills, every gating test; gate joins 2026-12-04). Preview block: Partly solved (11 of 12 skills); gate report 2026-12-02 |
 | Weights | Certified stack: five safetensors files on [Hugging Face](https://huggingface.co/jc1122/circuit-atlas-nets/tree/81fcd2233edf44e45f83670b34c603d19d3b3ab7/looped-canvas), revision `81fcd223`, pinned with the runtime in [stack.json](../code/looped-canvas/stage1/stack.json). The preview export is not published; its SHA-256 is pinned in the [manifest](../code/looped-canvas/manifest.json). |
-| Reproduce | [CPU commands](#24-reproduction): the certified stack's parity deck; the preview's one row per skill. Neither is the certification panel |
+| Reproduce | [CPU commands](#24-reproduction): rebuild the five certified files from source and compare them bit for bit; rerun a fixed sample of the certification (about 25 min on 4 cores); the parity deck. A full re-certification is a GPU job |
 
 ## 1. Task and data
 
@@ -52,24 +52,33 @@ No optimiser was used for this export. The blank control bypasses the bank of th
 
 ### 2.4 Reproduction
 
-Run from `code/` with CPU PyTorch, NumPy and safetensors installed. The certified stack also needs `huggingface_hub` to fetch its weights:
+Run from `code/` with CPU PyTorch, NumPy, safetensors and `huggingface_hub` installed. Each command downloads any missing file of the certified stack anonymously from Hugging Face at the pinned revision and checks its SHA-256. There is no network access at inference.
 
 ```sh
 python looped-canvas/stage1/deck.py
-```
-
-It checks every file of the [certification runtime](../code/looped-canvas/stage1/README.md) against its pinned list, downloads the five files at the pinned revision and checks their SHA-256, installs the whole stack on the block and reruns the seven certification parity tiles from a blank canvas: three clean tiles, and four tiles that must make the prompt, twin, gate and segment guards fire. It passes when the argmax ids at every tick, the row tokens and every guard counter equal the recorded certification reference, and every firing tile fired. It is a parity check of the shipped files and runtime, not a rerun of the gates.
-
-The first three commands below concern the preview block and need its export at the manifest's weights path, which is not published; the last checks this article. There is no network access at inference.
-
-```sh
-python looped-canvas/load.py
-python looped-canvas/test_roundtrip.py
-python looped-canvas/reproduce.py
+python looped-canvas/stage1/rebuild.py
+python looped-canvas/stage1/reproduce.py --jobs 4
 python looped-canvas/render.py --check
 ```
 
-The first command prints the verified config. The second saves a fresh safetensors file, reloads it and compares the architecture, metadata and every tensor byte. The third generates one blank row per skill and scores both reads at the public clock, first normally and then with the bank bypassed. For ED it uses the companion edit-distance generator. Inspect `rows[].paired[].exact` and `skip_exact`; `done` is a separate observation, not an early exit. The recorded light check had 12/12 skills exact at both reads on both seeds, with no bypass hits. It does not retest repair, perturbation grids or length extrapolation. The last command checks the rendered article against its frozen evidence inputs.
+`deck.py` checks every file of the [certification runtime](../code/looped-canvas/stage1/README.md) against its pinned list, installs the whole stack on the block and reruns the seven certification parity tiles from a blank canvas: three clean tiles, and four tiles that must make the prompt, twin, gate and segment guards fire. It passes when the argmax ids at every tick, the row tokens and every guard counter equal the recorded certification reference, and every firing tile fired. It takes about two minutes.
+
+`rebuild.py` rebuilds the five files from the shipped source and compares each with the published file: tensor names, dtypes, shapes and bytes, and the metadata. No optimiser, search or sampling is involved. The block is rebuilt from the ladder code, then its scales are tied and re-encoded. The part is compiled analytically from a recorded parent configuration and reads no parent tensor. The frame veto is calibrated on the rebuilt part's proof deck. The prompt and segment vetoes are rule tables. The recorded inputs are listed in [`rebuild-inputs.json`](../code/looped-canvas/stage1/rebuild-inputs.json). They are a few metadata provenance strings that cannot be recomputed, such as the SHA-256 of an intermediate file and the task names, and one veto tensor: the known-answer case's converged soft canvas (20,504 FP32 values). That canvas was computed under an earlier calibration runtime. The shipped runtime recomputes it within 1 ulp with the same argmax; `rebuild.py` checks that bound and then keeps the published values. Every other tensor of the five files is recomputed and must match byte for byte. Expected output: `OK` on each of the five members, then `REBUILD PASS`. It takes about an hour on one CPU core, most of it spent rebuilding the block.
+
+`reproduce.py` reruns a fixed sample of the certification with the certification's own unit code, each unit in its own CPU process. The sample is:
+
+- the first 256-row tile of one G1 bin per frame, with both route seeds and the bank bypass;
+- two A2 repair units on ISA and two on pointer chasing (blank and `start10`), with the whole stack installed;
+- bar 4 on every frame at the setting that failed before the row-scale rule (ternary, shift rounding, seed 1701), 8 rows per bin;
+- the seven parity tiles.
+
+Each G1 and repair tile must equal the certification's recorded tile in every count, and its row in the published [gate joins](../code/looped-canvas/stage1/evidence/joins/) must be exact, or strict on all 1,024 rows with no false DONE. Each bar-4 unit must be exact with no wrong-answer, status or false-DONE count, and its smallest retained reader margin must be at least the published value. Expected output: one `PASS` line per task, then `REPRODUCE PASS 20/20 tasks`. On a 4-core CPU it takes about 25 minutes, or 1.4 CPU-hours in total; the two ISA repair units take most of that time.
+
+`render.py --check` checks the rendered article against its frozen evidence inputs.
+
+A full re-certification needs GPUs. Kit 5, every gate on the whole stack at 1,024 rows per bin, took about 65 card-hours. Kit 1 took about 3.3 GPU-hours per skill.
+
+The preview block's export is not published, so its loader and round-trip tools (`load.py`, `test_roundtrip.py`) cannot run from a clone; they need the export at the manifest's weights path. Its light check produced one blank row per skill and scored both reads at the public clock, normally and with the bank bypassed. That check recorded 12/12 skills exact at both reads on both seeds, with no bypass hits ([receipt](../code/looped-canvas/evidence/smoke.json)). It did not retest repair, perturbation grids or length extrapolation.
 
 ### 2.5 Archive
 
@@ -207,4 +216,4 @@ The width criterion was that the narrower block retain the measured repair and q
 
 ## Appendix B. Detailed evidence
 
-D3: 0.10–3.7 GFLOP per dense pass. The [per-bin FLOP counts](../code/looped-canvas/evidence/flops-bins.json) give pass cost and total cost at need and both reads. The [per-bin G1 counts](../code/looped-canvas/evidence/g1-bins.json) keep normal and bypass apart. The [study tables](../code/looped-canvas/STUDIES.md) give the per-frame radii, worst retained margins and separate student comparisons. The [source map](../code/looped-canvas/evidence/observations.json) identifies each report, its SHA-256 and the source lines used. These are reported measurements; only the round trip and light reproduction were rerun for this package.
+D3: 0.10–3.7 GFLOP per dense pass. The [per-bin FLOP counts](../code/looped-canvas/evidence/flops-bins.json) give pass cost and total cost at need and both reads. The [per-bin G1 counts](../code/looped-canvas/evidence/g1-bins.json) keep normal and bypass apart. The [study tables](../code/looped-canvas/STUDIES.md) give the per-frame radii, worst retained margins and separate student comparisons. The [source map](../code/looped-canvas/evidence/observations.json) identifies each report, its SHA-256 and the source lines used. These are reported measurements. For the preview block only the round trip and the light check were rerun for this package; for the certified stack, see §2.4.

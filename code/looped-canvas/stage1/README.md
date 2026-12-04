@@ -18,7 +18,7 @@ The five members are safetensors only (no pickle), published on [Hugging Face](h
 
 ## Runtime
 
-[`kits/af53ccaa5094e178/`](../kits/af53ccaa5094e178/) is the certification runtime byte for byte: the stage the gates ran from (archive SHA-256 `af53ccaa…`), with its own file list `contents.sha256` (pinned in `stack.json`). Paths inside it keep their original layout; the certification driver is `…/opus-lfc1b-certfinal-v1/kit5/certfinal.py` and its recorded parity reference is `par-ref.json` beside it. It boots the `q1` chart into a temporary directory and writes nothing into the tree. The preview runtime `kits/b7643c35317e6b2c/` cannot load this stack. The bar-4 quantisation driver (`a4c.py`, SHA-256 `02dbc10f…`) is not shipped; its literal rule is stated in `stack.json` and Table 5 of the entry.
+[`kits/af53ccaa5094e178/`](../kits/af53ccaa5094e178/) is the certification runtime byte for byte: the stage the gates ran from (archive SHA-256 `af53ccaa…`), with its own file list `contents.sha256` (pinned in `stack.json`). Paths inside it keep their original layout; the certification driver is `…/opus-lfc1b-certfinal-v1/kit5/certfinal.py` and its recorded parity reference is `par-ref.json` beside it. It boots the `q1` chart into a temporary directory and writes nothing into the tree. The preview runtime `kits/b7643c35317e6b2c/` cannot load this stack. The bar-4 quantisation driver [`a4c.py`](a4c.py) (SHA-256 `02dbc10f…`, pinned in `stack.json`) is shipped in this folder, unchanged; its literal rule is stated in `stack.json` and Table 5 of the entry.
 
 ## Check
 
@@ -29,6 +29,24 @@ python looped-canvas/stage1/deck.py --out deck.json
 ```
 
 [`deck.py`](deck.py) verifies the runtime's file list, fetches any missing member at the pinned revision (anonymous), checks every SHA-256, installs the whole stack on one block and reruns the seven certification parity tiles (three clean tiles; prompt, twin, gate and segment firing tiles) from a blank canvas past the recovery deadline. It passes when the argmax ids at every tick, the row tokens and every veto counter equal the recorded reference and every firing tile fired. It is a parity check of the shipped files and runtime; it does not rerun the gates. The [fresh-clone receipt](evidence/deck-fresh-clone.json) records one pass on CPU from a fresh clone of commit `8e2f87ae`, with the five files downloaded anonymously from the pinned revision (the batch machine itself had no Hub access, so the download ran beside it): 7 of 7 tiles equal, each firing tile fired 224 times.
+
+## Rebuild and reproduce
+
+```sh
+python looped-canvas/stage1/rebuild.py --out rebuild.json
+python looped-canvas/stage1/reproduce.py --jobs 4 --out repro.json
+```
+
+[`rebuild.py`](rebuild.py) rebuilds the five members from the shipped source on CPU and compares each with the published file: tensor names, dtypes, shapes and bytes, and the metadata dict (not the file SHA-256, which depends on the metadata key order). It runs no training, search or sampling. [`rebuild-inputs.json`](rebuild-inputs.json) holds its recorded inputs:
+
+- the part's parent configuration (the compiler reads no parent tensor);
+- the veto's calibration settings;
+- the provenance metadata strings: the intermediate veto file's SHA-256, the block the veto and the prompt veto were first bound to, and the task names;
+- one veto tensor, `kat.0.soft`: the known-answer case's converged soft canvas. It was computed under the earlier calibration runtime; this runtime recomputes it within 1 ulp with the same argmax. The script checks that bound and keeps the published values.
+
+It prints `OK` per member and `REBUILD PASS` in about an hour on one CPU core (the block takes most of it).
+
+[`reproduce.py`](reproduce.py) reruns a fixed sample with the certification's unit code (`certfinal.py` in the runtime, [`a4c.py`](a4c.py) for bar 4): one G1 bin per frame, four A2 repair units (ISA and chase, blank and `start10`), bar 4 at ternary/shift/1701 on every frame, and the seven parity tiles. It compares them with the recorded certification tiles and the published joins in [`evidence/joins/`](evidence/joins/) (the selected records are in [`repro-ref.json`](repro-ref.json)). It prints `PASS` per task and `REPRODUCE PASS 20/20 tasks`.
 
 ## Round trip
 
@@ -54,3 +72,4 @@ The tensor payload hash and the tensor header are identical for every member. Th
 - [`evidence/bar4-b4f-0407.json`](evidence/bar4-b4f-0407.json): the bar-4 join of the whole stack (04:07 CET).
 - [`evidence/role-groups.json`](evidence/role-groups.json): the 74 frame-local role groups of the 77 block gains and the 14 literal instances carried as row scales.
 - [`evidence/roundtrip.json`](evidence/roundtrip.json): the round trip and deck pass above.
+- [`evidence/joins/`](evidence/joins/): the G1, R and bar-4 unit joins that `reproduce.py` compares against.

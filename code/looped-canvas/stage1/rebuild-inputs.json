@@ -1,0 +1,96 @@
+{
+ "format": "atlas-lfc-rebuild-inputs/1",
+ "note": "Recorded inputs of rebuild.py: values that are not computed from the shipped source. Everything else in the five members is recomputed.",
+ "part": {
+  "how": "rules/contract.py compile_readers(parent, 'isa'): a new analytic wiring that reads only the parent's config, temperature and train_streams (no parent tensor)",
+  "parent_file_sha256": "d49c4bc2654ca4cd6048e2ada927f1f1d9d18e6e9a48eed35e803ed200fe260a",
+  "parent_config": {
+   "mode": "language",
+   "vocab_size": 466,
+   "vocab_sha256": "9a1fddfe75edc569a096754a6b15f989d847e279845234e80dd4bc33903aa5a2",
+   "pad": 0,
+   "mask": 1,
+   "width": 1616,
+   "heads": 101,
+   "depth": 16,
+   "bank_size": 1,
+   "mlp_mult": 1,
+   "tied": false,
+   "rope_base": 10000.0,
+   "light_bank": 0,
+   "light_mult": 0,
+   "light_slots": 0,
+   "unshuffled": false,
+   "cold": false,
+   "pos_max_index": 256,
+   "rope": "on",
+   "bank_init": "random",
+   "bank_init_from": null,
+   "done_slot": true,
+   "wire_rail": true,
+   "port_skip": true,
+   "mask_skip": 273,
+   "packet_rail": true
+  },
+  "parent_temperature": 1.0,
+  "parent_train_streams": [
+   {
+    "isa": {
+     "length": 16,
+     "registers": 6,
+     "min_steps": 1,
+     "max_steps": 16,
+     "isa_ops": "v2"
+    },
+    "names": [
+     "isa",
+     "copy",
+     "reverse",
+     "s5_table",
+     "z60_table",
+     "add_table",
+     "chase",
+     "dyck",
+     "count",
+     "sort",
+     "bind"
+    ],
+    "isa_clock": 4,
+    "depth_margin": 4
+   }
+  ]
+ },
+ "veto": {
+  "how": "doneveto.VLab on the part's ISA proof deck (probe.deck('isa')), one known-answer case (pick 'simplest' from the stage1 16-row wide deck), margin gate fractions below; doneveto.save, then frameveto.export's metadata",
+  "gate_fractions": {
+   "readout": 0.9,
+   "hinge": 0.5,
+   "status": null
+  },
+  "kat": {
+   "n": 1,
+   "pick": "simplest"
+  },
+  "recorded_tensors": [
+   "kat.0.soft"
+  ],
+  "recorded_tensors_note": "kat.0.soft is the known-answer case's converged soft canvas (4 x 11 x 466 FP32), computed under the earlier calibration runtime (doneveto-v1 with confidence-v1's boot). The shipped certification runtime recomputes it within 1 ulp (14,850 of 20,504 values differ by 1 ulp; argmax and codes equal; the known-answer test passes with either). rebuild.py checks that bound and carries over the published values.",
+  "metadata_recorded": {
+   "source_veto_sha256": "db00953af91b1b7b56fc3dd07052371a98270bd6dfc19e51d88fca5bf2e9113b",
+   "block": "{\"file_sha256\": \"f6ef927b6cac43df417de6e875c004906d7f1b830239c3384443b6e87825d2f3\", \"payload_sha256\": \"65cce186504e473e416c8976fd520605b830516e3d4ad246fd03c14cc7fec364\", \"semantic_header_sha256\": \"d502e2f572a2904bf52cee06d7b2b3e1c951137aef0bae1155385d9d4a577afd\"}"
+  },
+  "metadata_note": "source_veto_sha256 is the file SHA-256 of the intermediate doneveto file, and block names the block the veto was first bound to (the switch/2 block before Q1). Neither is recomputable: a safetensors file SHA depends on the header's metadata key order. The doneveto file predates doneveto.save's 'look' key (value 1)."
+ },
+ "pv": {
+  "metadata_recorded": {
+   "source": "opus-lfc1b-promptveto-v1",
+   "block": "{\"file_sha256\": \"f6ef927b6cac43df417de6e875c004906d7f1b830239c3384443b6e87825d2f3\", \"payload_sha256\": \"65cce186504e473e416c8976fd520605b830516e3d4ad246fd03c14cc7fec364\", \"semantic_header_sha256\": \"d502e2f572a2904bf52cee06d7b2b3e1c951137aef0bae1155385d9d4a577afd\"}"
+  }
+ },
+ "sv": {
+  "metadata_recorded": {
+   "task": "opus-lfc1b-segveto-v1",
+   "stack": "q1 0e29533b + frameveto 3c1a86d6 + promptveto eea5accd"
+  }
+ }
+}
