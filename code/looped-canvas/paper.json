@@ -1,0 +1,29 @@
+{
+  "format": "atlas-paper/1",
+  "paths": {
+    "views": "evidence/views.json",
+    "observations": "evidence/observations.json",
+    "model": "manifest.json",
+    "smoke": "evidence/smoke.json",
+    "roundtrip": "evidence/roundtrip.json",
+    "g1_bins": "evidence/g1-bins.json",
+    "flops_bins": "evidence/flops-bins.json",
+    "article": "entry.md.in",
+    "annex": "studies.md.in"
+  },
+  "sha256": {
+    "views": "63082312e9e9b679ebeb83fe4ebe2f02bef983539fad37403216a85609baa47c",
+    "observations": "59f98ed5bf27c1ac569baeec4024a7cc09a600c7cd1de186028e1f09f176c31e",
+    "model": "019c36d8b3c1054b1b17b82fe2ba56482f399ae23868a1fd69198a2ccf91f61a",
+    "smoke": "d9c636cbe5cc37bf45bfdf5eadbfed41646707a63341ada8571a9023462ebe0e",
+    "roundtrip": "f74a6395c1d88f2cd309a3ccebd8d08f9fa9e0e7f989744307fcd8f37d343464",
+    "g1_bins": "838407e12e8bd17b3c1a9dc248b8fa386098e57a59b14530b215521eba2069da",
+    "flops_bins": "d484daba0faf42b76e0c97c5f6060e849cd63c3bfc0e6db99c4803f4b021e330",
+    "article": "3b2d0c36eb02fcbc6bf9109c4c34f3b0ead02ad3ad79b2273a4e166a6b35a337",
+    "annex": "2f484e1c386aa1ef1ff772ad8934fc1ceb3163d6d8d7ec4a613d642facbb0b9a"
+  },
+  "generators": {
+    "project_reports.py": "cf23f3fb2f0f5488cc351cae399b4230d56e662032367ef393891ff9753d1471",
+    "render.py": "d07fa6b7d6b664de4df16803351aa826e57517e252edb78bb2fc609164598ee7"
+  }
+}

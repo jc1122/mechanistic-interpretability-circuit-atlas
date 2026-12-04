@@ -1,0 +1,33 @@
+{
+ "note": "integrate-v4 inputs read by cert_sw.py (content-pinned; scoring refuses any drift). switch2 = integrate-v4 build.json identity (job worker-c3138f21, parked switch.safetensors).",
+ "files": {
+  "runs/sessions/pi/evidence/opus-lfc1b-integrate-v4/worker.py": "f34dcfdee4912badc85c24733253b2b7c8b5d8a96fa25fc38b633e5044b2d22b",
+  "runs/sessions/pi/evidence/opus-lfc1b-integrate-v4/panels4.py": "8d327efc4913bd0287a8695a0de9972254a033f271f7f820a3f03ed492ea59af",
+  "runs/sessions/pi/evidence/opus-lfc1b-integrate-v4/patch.json": "7641a3fb5b8d1b65de8b5d43653785461f66709caa502d034e0b7f93e84f6f71",
+  "runs/handbuilt/math/unroll/RLL/SOFT/train/lfc/stage1b/integrate4.py": "7eda71dfd2e5c8a6feb625263e787b5d56faf8fe931999b383bf53a7e1984693",
+  "runs/handbuilt/math/unroll/RLL/SOFT/train/lfc/stage1b/readout_fix.py": "0b175380181224b1bd79a4e9a9fb228655f43498349c3c75ff6b2e3a30d7bb05"
+ },
+ "join_py": "6b0ba899ed7c3950082e6b56b3693c95ca1dddd182ab55a8a5be4481a703cd42",
+ "build_json": "ba2650b4635f6abac0ce4d137ae175fe7578a27faf1cfde0ce32a7659739fc8f",
+ "switch2": {
+  "file_sha256": "198978aff0ccedf4a6c28f32b972275ad75213e2667cbe2ec4c9e305f17d725d",
+  "payload_sha256": "e7c31a9f846f38e69c0efbd0ecaa9e61e9152a433f7e72a23b42e5ab67babf6b",
+  "semantic_header_sha256": "0568e7e9c66259ca5d9c4b1edd9aba7b24518be821ba60bea082b61ccef1c615"
+ },
+ "charts": [
+  "copy.v3",
+  "tables.peak.v3",
+  "isa.peak.public.v3",
+  "bind.el4",
+  "countsort.el1",
+  "dyck.el1",
+  "chase.cd2",
+  "editdist.cd2"
+ ],
+ "sizes_total": {
+  "params": 165685,
+  "nonzero": 165685,
+  "unique": 5,
+  "ternary_bytes": 116113
+ }
+}

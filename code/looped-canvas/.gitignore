@@ -1,0 +1,3 @@
+# Inference weights are staged for review; the public artifact archive is separate.
+exports/**/*.safetensors
+__pycache__/

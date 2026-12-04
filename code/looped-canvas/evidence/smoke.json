@@ -1,0 +1,668 @@
+{
+  "ok": true,
+  "manifest_sha256": "019c36d8b3c1054b1b17b82fe2ba56482f399ae23868a1fd69198a2ccf91f61a",
+  "file_sha256": "198978aff0ccedf4a6c28f32b972275ad75213e2667cbe2ec4c9e305f17d725d",
+  "deck_sha256": "39ebb91c2215e24f5338f29aa8ba2fe58e1d2b4f8d84a3b30d1eca61ca9524c3",
+  "rows": [
+    {
+      "skill": "copy",
+      "bin": "n4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "673311a2e3c191b9749ba08023d43e00053b9605a3aec9cf417d07a713bf27d8",
+      "data_seed": 1615049,
+      "batch_key": 7948428767512901645,
+      "need": 1,
+      "read_ticks": [
+        2,
+        4
+      ],
+      "answer_slots": 32,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reverse",
+      "bin": "n4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "79942b1689801c4a50671b1f72ac6f6a72e1b7f1f416bc0ad45b17d9e308aced",
+      "data_seed": 1866144,
+      "batch_key": 4375921527205956522,
+      "need": 1,
+      "read_ticks": [
+        2,
+        4
+      ],
+      "answer_slots": 32,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "add_table",
+      "bin": "t4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "5c5fee440ac69efc20f60d28243b823e39f5b295675a9965fd1919a01b3766c7",
+      "data_seed": 1199169,
+      "batch_key": 1837631882463065673,
+      "need": 3,
+      "read_ticks": [
+        6,
+        12
+      ],
+      "answer_slots": 2,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "s5_table",
+      "bin": "t4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "7ed9bca74c4ebd2922fa47035188f501f028534c7f25f41922b025312f1139c3",
+      "data_seed": 1617509,
+      "batch_key": 2256644842995132365,
+      "need": 3,
+      "read_ticks": [
+        6,
+        12
+      ],
+      "answer_slots": 1,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "z60_table",
+      "bin": "t4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "2df70a582442173714bfb24e0a0dae618b7234fb6b447a95f0497ece667687ff",
+      "data_seed": 1621006,
+      "batch_key": 3829209060538623748,
+      "need": 3,
+      "read_ticks": [
+        6,
+        12
+      ],
+      "answer_slots": 1,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "isa",
+      "bin": "v2/s2",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "db8ee904a72743fc579d3be41ea08b1058614efab2c8b4486c2a929a96465a7d",
+      "data_seed": 1329362,
+      "batch_key": 6015982585967486958,
+      "need": 8,
+      "read_ticks": [
+        16,
+        32
+      ],
+      "answer_slots": 1,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "bind",
+      "bin": "n4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "b0572d94939c943becee87ab9db6b6591ee0eb9d42d43d721d35ead2ca326059",
+      "data_seed": 1172761,
+      "batch_key": 4597087986700556412,
+      "need": 3,
+      "read_ticks": [
+        6,
+        12
+      ],
+      "answer_slots": 1,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "count",
+      "bin": "n4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "65a9039f0ccbda7ecd62355631680e6410c8bdce675cfcd9ce85abefa25dcb05",
+      "data_seed": 1107838,
+      "batch_key": 8255284067145115316,
+      "need": 5,
+      "read_ticks": [
+        10,
+        20
+      ],
+      "answer_slots": 2,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "sort",
+      "bin": "n4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "e76122295c1eda243df4728a292b28d113c28c2766bc8f217527e3f4fad4a477",
+      "data_seed": 1685759,
+      "batch_key": 267868317465228342,
+      "need": 5,
+      "read_ticks": [
+        10,
+        20
+      ],
+      "answer_slots": 4,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "dyck",
+      "bin": "n8/d2",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "755265550fe101dc87d6e8d4e4a9c80093ad60bdd452711f051631c00920c0d4",
+      "data_seed": 1067749,
+      "batch_key": 6435350977568772892,
+      "need": 9,
+      "read_ticks": [
+        18,
+        36
+      ],
+      "answer_slots": 16,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "chase",
+      "bin": "m7/k4",
+      "split": "val",
+      "suite": "G1 v4",
+      "input_sha256": "fb9ad07f186614a023bb9da7ec7bd255a663dce136f52ab529b52206bafdf9a7",
+      "data_seed": 1838167,
+      "batch_key": 4702849775277889132,
+      "need": 10,
+      "read_ticks": [
+        20,
+        40
+      ],
+      "answer_slots": 4,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "editdist",
+      "bin": "1x1",
+      "split": "val",
+      "suite": "G2 companion",
+      "input_sha256": "3e4dc6d25a588234851804d9efb86e81805f86a0ce28161894a4aa5f32c45bd8",
+      "data_seed": 1140942,
+      "batch_key": 3282155349379467788,
+      "need": 2,
+      "read_ticks": [
+        4,
+        8
+      ],
+      "answer_slots": 2,
+      "paired": [
+        {
+          "route_seed": 1,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        },
+        {
+          "route_seed": 2,
+          "exact": [
+            true,
+            true
+          ],
+          "skip_exact": [
+            false,
+            false
+          ],
+          "done": [
+            true,
+            true
+          ],
+          "skip_done": [
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  ]
+}

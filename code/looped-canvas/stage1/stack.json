@@ -1,0 +1,86 @@
+{
+  "format": "atlas-lfc-stack/1",
+  "status": "certified stage-1 stack; published 2026-12-04 (weights on Hugging Face at the pinned revision)",
+  "install_order": [
+    "block",
+    "veto (with part)",
+    "pv",
+    "sv"
+  ],
+  "files": {
+    "block": {
+      "path": "../exports/0e29533b0baf9c4f/block.safetensors",
+      "sha256": "0e29533b0baf9c4fb3b4649d9c98676a4bb6de68d69787a43b63d3674a9b9e5e",
+      "bytes": 1080268,
+      "role": "Q1 final switch block, D3456 (tied scales, vo4, g2)",
+      "loader": "recovery.load"
+    },
+    "part": {
+      "path": "../exports/0e29533b0baf9c4f/part.safetensors",
+      "sha256": "79e74457aeb266320f61b8023e6c2d59f0d263f0979d7c9f00df3e5caf76ee60",
+      "bytes": 96264,
+      "role": "ISA standalone part: the frame veto twin template",
+      "loader": "recovery.load"
+    },
+    "veto": {
+      "path": "../exports/0e29533b0baf9c4f/veto.safetensors",
+      "sha256": "3c1a86d62061e1b0c6d7b49a42c85e46536037715d687a512c1badf3980b16ef",
+      "bytes": 186668,
+      "role": "ISA frame veto (twin, margin gate, known answers), frame-bound",
+      "loader": "doneveto.load(file, part)"
+    },
+    "pv": {
+      "path": "../exports/0e29533b0baf9c4f/pv.safetensors",
+      "sha256": "eea5accd3210fa0776be79a97b25315390b98f4a4e3f6a7e1704b089ab5d80af",
+      "bytes": 240168,
+      "role": "prompt veto rules (per-frame alphabet / one-op tables)",
+      "loader": "promptveto.load"
+    },
+    "sv": {
+      "path": "../exports/0e29533b0baf9c4f/sv.safetensors",
+      "sha256": "1ed9fc8fb6fb4c940afe8744324cbdd891cd6a718b14b99c2998bb4de7524bc3",
+      "bytes": 376,
+      "role": "segment veto rules (one prompt run per canvas)",
+      "loader": "segveto.load"
+    }
+  },
+  "huggingface": {
+    "repo": "jc1122/circuit-atlas-nets",
+    "folder": "looped-canvas",
+    "revision": "81fcd2233edf44e45f83670b34c603d19d3b3ab7",
+    "url": "https://huggingface.co/jc1122/circuit-atlas-nets/tree/81fcd2233edf44e45f83670b34c603d19d3b3ab7/looped-canvas"
+  },
+  "literal_rule": {
+    "name": "row_scale",
+    "driver_sha256": "02dbc10f519a07585014c8d396bddf7d5232bac5dfb0b86bb21628dbf2dd8513",
+    "text": "VoltageNorm's 8/7 and the read gain 8 ln 8 / sqrt(r) are explicit FP32 row scales with no code; the stock code path computes them exactly"
+  },
+  "runtime": {
+    "kit": "../kits/af53ccaa5094e178",
+    "stage_sha256": "af53ccaa5094e1781235865d850f32160d913659530d0b49e58f00b8d4ab47c0",
+    "contents_sha256": "e30d9bcc30cf4874f847f8d85c925c4504dc20dc207d4dbce0bfeba7624881b9",
+    "bar4_stage_sha256": "585b182a0d8c39b6e8b67fdf7b15b011709aebc6b34b6865532e724c86b6e0e6",
+    "certfinal": "runs/sessions/pi/evidence/opus-lfc1b-certfinal-v1/kit5/certfinal.py",
+    "par_reference": "runs/sessions/pi/evidence/opus-lfc1b-certfinal-v1/kit5/par-ref.json",
+    "deck": "deck.py",
+    "note": "the certification runtime, byte for byte (its own contents.sha256); paths inside it are its original layout. The preview runtime kits/b7643c35317e6b2c cannot load this stack."
+  },
+  "gates": {
+    "kit5_join": "j-0631",
+    "bar4_join": "b4f-0407",
+    "table": "README.md"
+  },
+  "roundtrip": {
+    "receipt": "evidence/roundtrip.json",
+    "members_ok": 5,
+    "deck_tiles_equal": 7,
+    "deck_matches_certification_reference": true,
+    "file_sha_after_reexport": "differs only by metadata key order; tensor header, payload and metadata dict identical"
+  },
+  "evidence": {
+    "evidence/bar4-b4f-0407.json": "6ea0d56ae6c13a9aef4be102f03d73e43299b99adc41826a727523a84f8e1bd8",
+    "evidence/gates-j-0631.md": "6fd45067737387cd74f884497e65d9e5498836480e0115501c1bdf2595fe4c33",
+    "evidence/role-groups.json": "e3f9461c2d8aa9e339689d891dc6580476d9a19ff8188799ec65a477acde0ebe",
+    "evidence/roundtrip.json": "7af430a9a093e1a5332748eaf6ff8d59a433ffd7b8db11e6242a8811dd7c563e"
+  }
+}

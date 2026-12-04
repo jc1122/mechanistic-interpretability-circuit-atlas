@@ -14,6 +14,8 @@ Unreleased changes are not a tagged release or a DOI deposit.
 
 ### Added
 
+- Entry [looped-canvas](entries/looped-canvas.md): a hand-compiled symbolic canvas, paired CPU reproduction, width ladder and separate from-scratch studies.
+- looped-canvas §5.3, certified stage-1 stack (2026-12-04): the D3456 block with frame, prompt and segment vetoes passes every stage-1 gate on 12 of 12 skills. Five safetensors files on Hugging Face (`looped-canvas/`, revision `81fcd223`), the certification runtime (`code/looped-canvas/kits/af53ccaa5094e178/`) and a parity check (`code/looped-canvas/stage1/deck.py`).
 - Entry [AlgZoo argmedian](entries/algzoo-argmedian.md): 100 of ARC's recurrent networks that return the position of the median,
   at analysis iteration 24 with the 2026-11-14 specificity audit (METHODS Section 9.1) applied: 22 proven / 78 read / 0 unexplained.
   The 22 are 20 width-2 whole-network exceptions and two width-16 length-3 resample proofs; the other 77 earlier proofs, including

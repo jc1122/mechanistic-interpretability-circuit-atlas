@@ -1,0 +1,774 @@
+{
+  "identity": {
+    "file_sha256": "198978aff0ccedf4a6c28f32b972275ad75213e2667cbe2ec4c9e305f17d725d",
+    "payload_sha256": "e7c31a9f846f38e69c0efbd0ecaa9e61e9152a433f7e72a23b42e5ab67babf6b",
+    "semantic_header_sha256": "0568e7e9c66259ca5d9c4b1edd9aba7b24518be821ba60bea082b61ccef1c615"
+  },
+  "edition": "switch/2",
+  "route_seeds": [
+    1,
+    2
+  ],
+  "g1_parsing_floor": 0.995,
+  "architecture_note": "The switch concatenates the frames' residuals. Antipodal flags (opposite signs for true and false) encode fixed headers and slot positions. The block reads the header, counts fixed GET separators and tests whether scratch exists. It runs each selected frame on its own slice and restores the selector after the feed-forward operation. The output stage multiplies each frame's normalised result by its selector. In a bypass the selector lanes remain empty. There is no task ID from the caller and the switch does not consult the previous STATUS.\n\nThis is a hand-specified architecture as well as a set of weights. Snap functions restore a neighbourhood to a common symbol code before a comparison. The table frame compares both query fields; the edit-distance frame takes a minimum of restored parent prices. The ISA frame also pays for a prompt-rooted terminal comparator (`PublicFold`) on every pass; a single bank block does not mean a single arithmetic operation. The circuit has separate per-wire parameters. It does not contain the later tied-scale chart or a new DONE veto.",
+  "archive_note": "Not available yet on Hugging Face. The review package contains the pinned safetensors export at the weights path in its [manifest](../code/looped-canvas/manifest.json); there is no public revision for this export.",
+  "widths": [
+    {
+      "name": "L1",
+      "D": 4928,
+      "params": 81060,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "Qz",
+      "D": 4560,
+      "params": 165685,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "Q",
+      "D": 4032,
+      "params": 165685,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "Q0",
+      "D": 4032,
+      "params": 165685,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "L2",
+      "D": 2752,
+      "params": 81060,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "L3",
+      "D": 2512,
+      "params": 81060,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "P1",
+      "D": 1968,
+      "params": 81060,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "P2",
+      "D": 1424,
+      "params": 77973,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "P3",
+      "D": 784,
+      "params": 77973,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "P4",
+      "D": 592,
+      "params": 77973,
+      "equal": 311,
+      "ticks": 311,
+      "exact": 44,
+      "rows": 44
+    },
+    {
+      "name": "S1",
+      "D": 576,
+      "params": 77973,
+      "equal": 243,
+      "ticks": 311,
+      "exact": 40,
+      "rows": 44
+    },
+    {
+      "name": "S2",
+      "D": 560,
+      "params": 77973,
+      "equal": 233,
+      "ticks": 311,
+      "exact": 37,
+      "rows": 44
+    },
+    {
+      "name": "S3",
+      "D": 544,
+      "params": 77973,
+      "equal": 228,
+      "ticks": 311,
+      "exact": 35,
+      "rows": 44
+    },
+    {
+      "name": "S4",
+      "D": 528,
+      "params": 77973,
+      "equal": 223,
+      "ticks": 311,
+      "exact": 32,
+      "rows": 44
+    },
+    {
+      "name": "S5",
+      "D": 512,
+      "params": 77973,
+      "equal": 213,
+      "ticks": 311,
+      "exact": 28,
+      "rows": 44
+    },
+    {
+      "name": "S6",
+      "D": 496,
+      "params": 77973,
+      "equal": 213,
+      "ticks": 311,
+      "exact": 28,
+      "rows": 44
+    }
+  ],
+  "fields": {
+    "status": {
+      "source": "merge",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt": "ISA fails A4 and B1 on one quant grid",
+      "value": "Partly solved"
+    },
+    "tally": {
+      "source": "merge",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt": "gates (A1 G1, A2 strict R, A3 wells, A4 quant) and B1 on 11 of 12 skills.",
+      "value": "11 of 12 skills"
+    },
+    "decision": {
+      "source": "merge",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt": "ISA fails A4 and B1 on one quant grid**, `ternary/shift/1701/act8`, with 760 false DONE",
+      "value": "ISA failed A4 and B1: on `ternary/shift/1701/act8` it signalled DONE on an invalid canvas on 760 reads."
+    },
+    "screen": {
+      "source": "merge",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt": "This is the brief's 256-row screen, not the bars' 1024-row deciding read",
+      "value": "The blank panel was a 256-row screen per bin. The deciding grade requires 1024 rows per bin."
+    },
+    "blank": {
+      "source": "merge",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt": "every row exact at 2× and 4× on both seeds; the paired bypass fails (max skip 0/256 rows)",
+      "value": "Every row was exact at 2× and 4× on both route seeds; the bypass scored at most 0/256 rows."
+    },
+    "recovery": {
+      "source": "merge",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt": "c = 2 everywhere, 0 missing groups (ED 252/252, ISA 29/29)",
+      "value": "The recovery allowance was c = 2 for every skill; there were 0 missing groups (edit distance 252/252, ISA 29/29)."
+    },
+    "well": {
+      "source": "merge",
+      "lines": [
+        20,
+        20
+      ],
+      "excerpt": "state 1e−3, weights 1e−5, 1% blur toward the mean and toward a rival token; held gain 0.",
+      "value": "The state and weight noise floors were 1e−3 and 1e−5 respectively. Blur was 1% towards the mean and towards a rival token. The largest measured gain at hold was 0."
+    },
+    "quant": {
+      "source": "merge",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt": "FP32 + 50 grids; min retained margin ≥ .747.",
+      "value": "The quantisation column counts FP32 plus 50 settings per frame. The reported minimum retained margin was ≥ .747."
+    },
+    "retention_bar": {
+      "source": "ladder",
+      "lines": [
+        27,
+        27
+      ],
+      "excerpt": "50% is safe but never binding; exactness and B1 bind",
+      "value": "The ladder's 50% retained-margin threshold did not decide any of the sampled grids; exactness and B1 did."
+    },
+    "parity": {
+      "source": "merge",
+      "lines": [
+        41,
+        41
+      ],
+      "excerpt": "The replay gives max |Δlogp| 0. `par` 80/80.",
+      "value": "The replay found matching writable log probabilities (maximum |Δlogp| = 0) on 80/80 paired routes."
+    },
+    "gap": {
+      "source": "merge",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt": "The only violated cell is the last scratch literal, ln(.80/.75) = .065 nat above the .75 snap floor. Draw 1701 takes it to .723, so it reads MASK while STATUS holds DONE from tick 11.",
+      "value": "The final scratch literal had only .065 nat of clearance above the .75 probability required for a resolved symbol. Draw 1701 reduced its probability to .723. The checker read MASK while STATUS held DONE from tick 11. An argmax margin therefore missed this failure."
+    },
+    "ratios": {
+      "source": "merge",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt": "C4 misses its ≤ 5× aim on every frame** (random/worst 10–23× per tensor, 11–105× scale-invariant)",
+      "value": "The random-to-worst radius ratios were 10–23× per tensor and 11–105× in the scale-invariant measure. Every frame missed the ≤ 5× aim; this ratio is reported separately from the gates."
+    },
+    "final_reads": {
+      "source": "merge",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt": "A5/A6 are for the final deciding read and were not run",
+      "value": "A5/A6 were not run on this export."
+    },
+    "layout": {
+      "source": "merge",
+      "lines": [
+        38,
+        38
+      ],
+      "excerpt": "D1: copy 464, tables 1392, ISA 1632, bind 576, countsort 448, Dyck 192, chase 832, ED 608, scope + lanes 32.",
+      "value": "Frame widths in the build report: copy 464, tables 1392, ISA 1632, bind 576, countsort 448, Dyck 192, chase 832, ED 608, scope + lanes 32."
+    },
+    "size": {
+      "source": "merge",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt": "D2: 165,685 parameters (switch/1: 750,562), all nonzero, 5 unique values, 928,904 bits",
+      "value": "D2: 165,685 parameters, all nonzero, 5 unique parameter values and 928,904 bits under the guarded-ternary accounting convention (including row scales). This estimate excludes the integer wiring tables; it is not the file size."
+    },
+    "cost": {
+      "source": "merge",
+      "lines": [
+        40,
+        40
+      ],
+      "excerpt": "D3: 0.10–3.7 GFLOP per dense pass",
+      "value": "D3: 0.10–3.7 GFLOP per dense pass."
+    },
+    "ladder_stamp": {
+      "source": "ladder",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt": "**PARTIAL 5, 2026-12-03 00:17 CET.",
+      "value": "PARTIAL 5, 2026-12-03 00:17 CET"
+    },
+    "ladder_finding": {
+      "source": "ladder",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt": "Every narrower exact rung measured (L2, P4) fails A4 and B1 through owner quantization. S1–S6 fail A1",
+      "value": "The narrower layouts L2 and P4 preserved clean replay but failed both quantisation and truthful stopping. The S1–S6 overlays failed blank exactness."
+    },
+    "ladder_cause": {
+      "source": "ladder",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt": "switch/2's B1 failure sits at .893 retained: its answers are right, and DONE is false",
+      "value": "A shared stored column is quantised once for every reader. Conversely, preserving the original readers cannot fix the original ISA: even the false-DONE grid retained .893 of its reference margin."
+    },
+    "scratch_curve": {
+      "source": "scratch",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt": "), 100k/150k/200k): D256 seed 1 25.5/22.0/23.4, seed 2 23.6/13.0/24.8; D384 22.2/23.0/25.8; D512 5.0/22.0; D640 14.8/24.2/28.6; D768 25.0; D1024 15.6/15.2; D1536 20.6.",
+      "value": "Fresh accuracy (%) at the hold read, in order of 100k/150k/200k updates where available: D256 seed 1 25.5/22.0/23.4, seed 2 23.6/13.0/24.8; D384 22.2/23.0/25.8; D512 5.0/22.0; D640 14.8/24.2/28.6; D768 25.0; D1024 15.6/15.2; D1536 20.6. Missing marks are not zeros."
+    },
+    "scratch_result": {
+      "source": "scratch",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt": "Nothing has grokked through 250k. D640 at 200k is the best ladder cell (28.6% fresh, 2 floors)",
+      "value": "In the full-mixture study no late generalisation transition was seen through 250k updates. Its best reported cell was D640 at 200k updates (28.6% fresh, 2 floors)."
+    },
+    "sidecar_result": {
+      "source": "sidecar",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt": "Alone:** copy and reverse learn in 4–5k updates; sort stops at its training lengths",
+      "value": "Copy and reverse learned separately in 4–5k updates; sort stalled beyond its training lengths."
+    },
+    "sidecar_joint": {
+      "source": "sidecar",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt": "joint copy+reverse first passes G1 v4 at D128 by 12k updates (6k per skill vs 4–5k solo), then hovers at the bar on n28–n32; seed 2's reverse is .963 at 12k",
+      "value": "Joint copy and reverse first passed the G1 screen at D128 by 12k updates; seed 2's reverse accuracy at 12k was .963."
+    },
+    "sidecar_limit": {
+      "source": "sidecar",
+      "lines": [
+        24,
+        24
+      ],
+      "excerpt": "Learned copy/reverse score 0 from n33; the hand-built copy runs to n64",
+      "value": "Learned copy and reverse scored 0 from n33 in the length probe; the hand-built copy ran to n64."
+    },
+    "toy_result": {
+      "source": "toybasin",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt": "Cells are .707 and .62 of the code norm (.707 is the Voronoi limit). Gain 0 (A3): exact after 1000 passes at σ .3",
+      "value": "With a hard snap after each pass, the one-hot and random-code cell radii were .707 and .62 of the code norm. Gain was 0; the adder was exact after 1000 passes at noise σ .3."
+    },
+    "toy_limit": {
+      "source": "toybasin",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt": "f .75 meets the B1 gate (0) at 20–24%",
+      "value": "A flag based on the clean-up margin, at fraction .75 of its clean value, gave 0 false DONE at 20–24% abstention on the toy deck."
+    },
+    "pregrok_result": {
+      "source": "pregrok",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt": "rule `sum_share ≥ .1` (2 evals) fired before onset in **34/34 late cells, 29/29 held out** (16 grok-v1 levers): median lead 2,750 updates",
+      "value": "When the Fourier energy share along the sum reached .1 for 2 evaluations, it preceded onset in 34/34 late runs (29/29 held out), with a median lead of 2,750 updates."
+    },
+    "pregrok_limit": {
+      "source": "pregrok",
+      "lines": [
+        8,
+        8
+      ],
+      "excerpt": "False alarms: 2 of 14 cells without onset",
+      "value": "It also fired in 2 of 14 runs without onset; detecting a coarse modular pattern did not establish the right modulus."
+    },
+    "catchment": {
+      "source": "pregrok",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt": "No export returns to exact from outside its exactness basin: 0/55 runs, 29 starts",
+      "value": "In the separate perturb-and-retrain test, 0/55 runs returned to exactness from 29 out-of-basin starts."
+    },
+    "grok_data": {
+      "source": "grok_base",
+      "lines": [
+        8,
+        8
+      ],
+      "excerpt": "891 seen pairs (16 keys) grok at 3,250, the 3-seed median",
+      "value": "a fixed pool of 891 seen pairs (16 batch keys) gave median onset at 3,250 updates over 3 seeds."
+    },
+    "wd": {
+      "source": "grok_base",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt": "WD 1** (decoupled AdamW",
+      "value": "1"
+    },
+    "grok_limit": {
+      "source": "grok",
+      "lines": [
+        141,
+        141
+      ],
+      "excerpt": "C10 ternary passes in 0 of 24 reads",
+      "value": "Ternary passed in 0 of 24 reads on the grokking study's quantisation probe."
+    },
+    "scratch_norm": {
+      "source": "sidecar",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt": "F3:** L2 38–42 where a skill learns or stalls; 44–57, rising, for bind and the memorizing tables",
+      "value": "Weight norms reached 38–42 in the learning or stalled single-skill runs and rose to 44–57 for bind and the memorising tables."
+    },
+    "grok_modes": {
+      "source": "grok",
+      "lines": [
+        146,
+        146
+      ],
+      "excerpt": "Every net is a sparse Fourier sum. The (a+b)-mode energy share is .69–.98 (median .83), and removing the key modes multiplies the seen CE 6–8,000× (median 21)",
+      "value": "The modular-addition probe found .69–.98 of the energy in sum modes (median .83). Removing the key modes multiplied the loss on seen pairs by 6–8,000× (median 21)."
+    },
+    "compound_start": {
+      "source": "compound_base",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt": "U99 (mirror ≥ .99 on the light G1) comes at 1,500 and 3,000 updates; blank needs 4,500 on both seeds",
+      "value": "Starting mirror training from copy reached the light accuracy threshold sooner (1,500 and 3,000 updates, versus 4,500 from blank on both seeds)."
+    },
+    "compound_reuse": {
+      "source": "compound",
+      "lines": [
+        41,
+        41
+      ],
+      "excerpt": "Mirror's second half is built on new heads (h11 .49, h10, h4). The live reverse head carries none of it (IIA 0)",
+      "value": "In the seed-one replay probe the live reverse head carried none of mirror's reversed half (interchange accuracy 0). Retaining an old skill is distinct from calling it."
+    },
+    "compound_result": {
+      "source": "compound",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt": "Replay without a gate keeps copy and reverse while mirror is learned; the strict leash never lets mirror start",
+      "value": "Replaying the old strings while training mirror preserved all three skills on one seed. On the other seed reverse missed its bar. A strict rollback test blocked mirror in both runs."
+    },
+    "science_limits": {
+      "source": "sidecar",
+      "lines": [
+        47,
+        47
+      ],
+      "excerpt": "Not done:** F4, full F5, edit distance (no trainer task)",
+      "value": "There is no full aligned distance and seam-similarity comparison of the students to this export. The per-skill trainer did not cover edit distance."
+    },
+    "standalone": {
+      "source": "merge",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt": "ISA is cited from isacov-v1 (tensor-identical export `79e74457…`)",
+      "value": "The ISA blank and long results were carried from the tensor-identical standalone frame `79e74457…`. They were not fresh runs of the merged block."
+    },
+    "robustness_criterion": {
+      "source": "metrics",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt": "| A3 | Robustness: relative state 1e-3, weights 1e-5, blur 1%; noise gain per pass ≤ 0.95 | Gate",
+      "value": "Robustness: relative state 1e-3, weights 1e-5, blur 1%; noise gain per pass ≤ 0.95"
+    },
+    "long_criterion": {
+      "source": "metrics",
+      "lines": [
+        12,
+        12
+      ],
+      "excerpt": "| A5 | Length-extrapolation curve: exactness doubling beyond 4× need to the first failure | Final",
+      "value": "Length-extrapolation curve: exactness doubling beyond 4× need to the first failure"
+    },
+    "hold_criterion": {
+      "source": "metrics",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt": "| A6 | Long-horizon hold: exact, stable DONE at 10× and 100× need | Final",
+      "value": "Long-horizon hold: exact, stable DONE at 10× and 100× need"
+    },
+    "gates": {
+      "source": "merge",
+      "lines": [
+        3,
+        16
+      ],
+      "value": "| skill | A1 G1 bins · long | A2 strict R | A3 wells | A4 quant | B1 |\n|---|---|---|---|---|---|\n| copy | 61/61 · 1/1 | 432/432 | 96/96 | 51/51 | 0 |\n| reverse | 61/61 · 1/1 | 648/648 | 192/192 | 51/51 | 0 |\n| ADD | 4/4 · 1/1 | 648/648 | 192/192 | 51/51 | 0 |\n| S5 | 4/4 · 1/1 | 648/648 | 192/192 | 51/51 | 0 |\n| Z60 | 4/4 · 1/1 | 648/648 | 192/192 | 51/51 | 0 |\n| ISA | 84/84 cells · 6/6 (isacov-v1) | 652/652 | 192/192 | **50/51** | **760** |\n| bind | 5/5 · 1/1 | 432/432 | 96/96 | 51/51 | 0 |\n| count | 5/5 · 1/1 | 432/432 | 96/96 | 51/51 | 0 |\n| sort | 5/5 · 1/1 | 432/432 | 96/96 | 51/51 | 0 |\n| Dyck | 5/5 · 1/1 | 432/432 | 96/96 | 51/51 | 0 |\n| chase | 8/8 · 1/1 | 960/960 | 288/288 | 51/51 | 0 |\n| ED | – · 12/12 | 2,832/2,832 | 384/384 | 51/51 | 0 |"
+    },
+    "margin_detail": {
+      "source": "panel",
+      "lines": [
+        9,
+        22
+      ],
+      "value": "| skill | A1 G1 bins exact (both seeds, 2×/4×) | A1 long bins clean | A2 strict R: c, strict/rows, false, groups | A3 wells strict/rows, false (state, weight, uniform, rival), gain | A4 quant (frame): FP32 ref + grids exact, min retained | B1 false DONE |\n|---|---|---|---|---|---|---|\n| copy | 61/61 | 1/1 | 2, 432/432, 0, 6/6 | 96/96, 0, 0.0 | copy: 51/51, 0.793 | 0 |\n| reverse | 61/61 | 1/1 | 2, 648/648, 0, 9/9 | 192/192, 0, 0.0 | copy: 51/51, 0.793 | 0 |\n| add_table | 4/4 | 1/1 | 2, 648/648, 0, 9/9 | 192/192, 0, 0.0 | tables: 51/51, 0.747 | 0 |\n| s5_table | 4/4 | 1/1 | 2, 648/648, 0, 9/9 | 192/192, 0, 0.0 | tables: 51/51, 0.747 | 0 |\n| z60_table | 4/4 | 1/1 | 2, 648/648, 0, 9/9 | 192/192, 0, 0.0 | tables: 51/51, 0.747 | 0 |\n| isa | 84/84 cells (isacov-v1) | 6/6 (isacov-v1) | 2, 652/652, 0, 29/29 | 192/192, 0, 0.0 | isa: 50/51, 0.839 | **760** |\n| bind | 5/5 | 1/1 | 2, 432/432, 0, 6/6 | 96/96, 0, 0.0 | bind: 51/51, 0.837 | 0 |\n| count | 5/5 | 1/1 | 2, 432/432, 0, 6/6 | 96/96, 0, 0.0 | countsort: 51/51, 0.897 | 0 |\n| sort | 5/5 | 1/1 | 2, 432/432, 0, 6/6 | 96/96, 0, 0.0 | countsort: 51/51, 0.897 | 0 |\n| dyck | 5/5 | 1/1 | 2, 432/432, 0, 6/6 | 96/96, 0, 0.0 | dyck: 51/51, 0.786 | 0 |\n| chase | 8/8 | 1/1 | 2, 960/960, 0, 12/12 | 288/288, 0, 0.0 | chase: 51/51, 0.843 | 0 |\n| editdist | – | 12/12 | 2, 2832/2832, 0, 252/252 | 384/384, 0, 0.0 | editdist: 51/51, 0.797 | 0 |"
+    },
+    "radii": {
+      "source": "panel",
+      "lines": [
+        28,
+        37
+      ],
+      "value": "| frame | C1 Gaussian σ bracket (si at break), first failure | C2 PGD rms bracket, kind | C3 ASAM si: line, PGD | C4 random/worst: rms, Gaussian si/ASAM si | C7 top share of the rms PGD direction |\n|---|---|---|---|---|---|\n| copy | [0.2, 0.238] (0.238), false DONE | [0.0132, 0.0173], answer | 0.0032, – | 23.4, 74.3 | scope chips (embed, pos) 0.999 |\n| tables | [0.2, 0.238] (0.238), false DONE | [0.0173, 0.0228], answer | 0.018, – | 10, 13.1 | scope chips (embed, pos) 0.999 |\n| isa | [0.238, 0.283] (0.283), answer | [0.0173, 0.0228], answer | 0.0045, 0.0032 | 13.2, 88.4 | isa.mlp.0 1 |\n| bind | [0.283, 0.336] (0.336), answer | [0.0132, 0.0173], answer | 0.0032, – | 17.3, 105 | scope chips (embed, pos) 0.999 |\n| countsort | [0.2, 0.238] (0.238), false DONE | [0.0132, 0.0173], answer | 0.0064, – | 17.3, 37.1 | scope chips (embed, pos) 0.999 |\n| dyck | [0.283, 0.336] (0.336), false DONE | [0.0132, 0.0173], answer | 0.0032, – | 23.4, 105 | scope chips (embed, pos) 0.999 |\n| chase | [0.2, 0.238] (0.238), false DONE | [0.0173, 0.0228], answer | 0.022, – | 17.8, 11 | scope chips (embed, pos) 0.999 |\n| editdist | [0.238, 0.283] (0.283), answer | [0.0132, 0.0173], answer | 0.0032, – | 23.4, 88.4 | scope chips (embed, pos) 0.995 |"
+    },
+    "rungs": {
+      "source": "ladder",
+      "lines": [
+        30,
+        38
+      ],
+      "value": "| rung | D | D4 | E1 | Q (A4) | B1 under Q | R/W | D3 GF/pass max | D2 params |\n|---|--:|--:|---|---|---|---|--:|--:|\n| switch/2 | 6176 | 1.005 | ref | 399/400 grids exact, min .747 | 760 (ISA) | pass | 3.706 | 165,685 |\n| L0 (control) | 6176 | 1.005 | – | ternary-act8 = switch/2's verdicts | 760 (ISA) | – | 3.706 | 165,685 |\n| **Q** | **4032** | **.656** | bitwise | = switch/2 (all measured grids) | expected 760 (ISA) | running | **3.099** | 165,685 |\n| L2 (gpm) | 2752 | .448 | bitwise | **fails**: 380/400, min −7.94 | 610 (tables) | pass | 2.736 | 81,060 |\n| L3, P2 | 2512, 1424 | .409, .232 | bitwise | screens running | – | – | 2.668, 2.360 | 81,060, 77,973 |\n| P4 | 592 | .096 | bitwise | **fails**: 320/400, min −8.0 | 958 | – | 2.124 | 77,973 |\n| S1–S6 | 576–496 | .094–.081 | **fails A1** | – | – | – | – | 77,973 |"
+    },
+    "scratch_noise": {
+      "source": "scratch",
+      "lines": [
+        7,
+        16
+      ],
+      "value": "| cell | update | fresh/seen % | gap pp | exact /204 | L2 | kept | r90 |\n|---|---:|---|---:|---:|---:|---|---|\n| D384 plain | 150k | 23.0/62.7 | +39.7 | 7 | 74.7 | .88/.79 | .03/.03 |\n| D384 b, dose | 150k | 23.4/65.3 | +41.9 | 3 | 75.1 | .92/.80 | .1/.03 |\n| D384 p, dose + prior | 150k | 19.8/61.3 | +41.4 | 4 | 102.0 | .77/.40 | .03/.01 |\n| D384 x, dose + weight 3e−3 | 150k | 18.6/61.9 | +43.3 | 2 | 75.6 | .90/.76 | .1/.03 |\n| D384 plain | 200k | 25.8/70.9 | +45.2 | 18 | 74.9 | .93/.83 | .1/.03 |\n| D384 p | 200k | 21.4/65.3 | +43.9 | 8 | 115.3 | .68/.31 | .03/.01 |\n| D256 s2 plain | 50k | 14.5/47.8 | +33.3 | 1 | 63.4 | .86/.74 | .03/.03 |\n| D256 s2 c | 50k | 16.9/50.2 | +33.3 | 4 | 62.7 | .88/.75 | .03/.03 |"
+    },
+    "sidecar_one": {
+      "source": "sidecar",
+      "lines": [
+        12,
+        20
+      ],
+      "value": "| skill | updates | fresh (F1) | onset (F2) |\n|---|---:|---|---|\n| copy | 4k ×2 | G1 1.000, bypass 0 | co-rising |\n| reverse | 5k ×2 | G1 1.000, bypass 0 | co-rising |\n| sort (GPU) | 4k, cut off | n4–n8 ≥ .996, n16 .93, n24/n32 0 | 2k |\n| bind (GPU) | 14.5k, cut off | n4 .98, n8–n16 ≈ .7, n24/n32 .11 | 9.5k |\n| Dyck | 2.5k | 28/64 | undecided |\n| count/chase/ISA | 8k/3k/2.5k | G1 .43; 0; 8 of 64 | none |\n| z60 (GPU)/s5/add tables | 15.5k/3–12k/12k | 5/64; G1 ≤ .16; .20 | none |"
+    },
+    "sidecar_mix": {
+      "source": "sidecar",
+      "lines": [
+        27,
+        36
+      ],
+      "value": "| route | Σ updates | copy/reverse/third |\n|---|---:|---|\n| joint (P0), seed 1/2 | 9k/12k | .999/.999; .998/.963 |\n| joint, GPU | 9k/12k/16k/20k | G1 miss/**pass**/miss/**pass** (1–5 of 256 rows, n28–n32); bypass 0 |\n| joint + s5_table | 12k | .975/.705/.156 |\n| 2k/4k anchor → children → best merge | 8k/9.5k | ≤.065/≤.001; .49/.51 |\n| avg merge + joint refine | 8k + 3.5k | .9996/.9973 |\n| sequential, D256 (compound-v1) | 7.5k | G1 1.000/1.000 |\n| P0 at 9k, then + s5_table | 9k + 6k | G1 .996/.998/.15 (P0 alone .999/.999) |\n| 10 skills, D128–384 (GPU) | 2–5k | budget-bound |"
+    },
+    "toy_code": {
+      "source": "toybasin",
+      "lines": [
+        13,
+        19
+      ],
+      "value": "|Code|cell snap/analog|C1/C3/C2 ASAM (T8)|C4 ASAM|IBP|B1 embedding readout/flag|B1 weights readout/flag|INT8 exact (UNSURE)|nonzero/unique|\n|---|---|---|---|---|---|---|---|---|\n|one-hot|.707/.316|.2/.1/.0096|10.4|.5|.063/.0001|.104/.0003|128 (0)|483/5|\n|random|.621/.270|.2/.1/.0104|19.2|.07|.063/0|.112/.0001|128 (0)|8103/2568|\n|angle k=1,2,3|.604/.604|.2/.1/.0084|11.9|.27|.065/0|.135/.004|128 (128)|476/46|\n|angle k=1|.309/.309|.05/.03/.0025|11.9|.22|.165/0|.197/.057|0 (128)|310/24|\n|ordinal|.174/.101|.02/.005/.0004|11.9|.17|.249/0|.316/.093|33 (3)|70/26|"
+    },
+    "toy_students": {
+      "source": "toybasin",
+      "lines": [
+        33,
+        39
+      ],
+      "value": "|Arm|onset (F2)|fresh at 24k|cell/gain/T1000 σ .1|C3/C2 ASAM/C4|B1 embedding readout/flag|weight norm end (max)|CKA over null|\n|---|---|---|---|---|---|---|---|\n|plain|10.5k/8.3k|.66/.69|.20/1.7/0|.1/.0010/96|0/–|22 (30)|k=1,2 +.21|\n|noise|8.0k/8.8k|.71/.66|.28/2.1/0|0/.0001/240|.048/–|135 (135)|ordinal +.25|\n|clean-up|.5k/none|.65/.29|.60/0/1|.5/.008/62|.061/0|24 (62)|k=1,2 +.20|\n|angle learned|.25k/.25k|.37/.33|.61/0/1|.3/.008/62|.062/0|25 (72)|k=1,2 +.20|\n|angle fixed|.75k/.5k|.73/.92|.60/0/1|.1/.0019/104|.065/0|30 (50)|fixed|"
+    },
+    "pregrok_pool": {
+      "source": "pregrok",
+      "lines": [
+        22,
+        33
+      ],
+      "value": "| z60 onset (updates) | WD | seed 1 | seed 2 | seed 3 |\n|---|---|---|---|---|\n| K4, K8 | 1 | memorize | memorize | memorize |\n| K16 | 1 | grok 3,750 | grok 2,750 | grok 3,250 |\n| K32 | 1 | comprehend 750 | comprehend 1,000 | comprehend 1,000 |\n| fresh | 1 | confused | confused | confused |\n| K4, K8 / K16 / K32 / K64 | .1 | memorize / grok 15,500 / grok 1,000 / comprehend 1,000 | | |\n| fresh | .1 / .3 | comprehend 1,000 / mod-6 trap | 1,000 / 1,750 | 1,000 / – |\n| K16 SAM / ASAM | 1 | grok 7,250 / 4,500 | 3,750 / 3,000 | 6,500 / 4,000 |\n| K16 snap | 1 | grok 8,250 | grok 6,000 | grok 4,250\\* |\n| K16 electrode | 1 | grok 3,250\\* | grok 3,250\\* | grok 3,750\\* |\n| K16 init ×3 / ×.3 | 1 | comprehend 2,500 / grok 10,250 | grok 2,750 / 5,000 | grok 2,750 / 8,750 |"
+    },
+    "grok_width": {
+      "source": "grok",
+      "lines": [
+        127,
+        135
+      ],
+      "value": "| regime | nets | end wider | within ±10% | end narrower | λ falls |\n|---|---|---|---|---|---|\n| AdamW, constant LR, WD > 0 | 31 | 19 | 6 | 6 | 22/31 |\n| SAM / ASAM throughout | 6 | 6 | 0 | 0 | 5/6 |\n| Lion (decoupled WD) | 2 | 2 | 0 | 0 | 2/2 |\n| cosine LR | 4 | 1 | 1 | 2 | 4/4 |\n| WD 0 (incl. ⊥Grad) | 2 | 0 | 0 | 2 | 1/2 |\n| SGD | 2 | 0 | 0 | 2 | 1/2 |\n| coupled L2 .01 | 1 | 1 | 0 | 0 | 1/1 |"
+    },
+    "compound_replay": {
+      "source": "compound",
+      "lines": [
+        23,
+        30
+      ],
+      "value": "| start → arm (same seed, start and stream) | mirror exact (F6; ABR: its own pass) | mirror examples | copy / reverse at that mark | all three exact |\n|---|---|---|---|---|\n| s1 sequential → AB drift | 4,500 | 288k | 0 / 0 | no |\n| s1 sequential → **ABR** replay | 7,500 | **242k** | 256-row G1 PASS / min bin .992 (bar .995) | none by 8,000 |\n| s1 sequential → ABL leash | none | – | rolled back | 6 rollbacks by 3,000; mirror 0 |\n| s2 joint → ABj drift | 5,500 | 352k | 0 / 0 | no |\n| s2 joint → **ABRj** replay | 5,500 | **176k** | light G1 PASS / min bin .992 | **7,000** (256-row G1: .996 / 1.000 / .996) |\n| s2 joint → ABLj leash | none | – | rolled back | 6 rollbacks by 3,000; mirror 0 |"
+    }
+  },
+  "sources": {
+    "build": {
+      "file": "build.json",
+      "sha256": "ba2650b4635f6abac0ce4d137ae175fe7578a27faf1cfde0ce32a7659739fc8f",
+      "date_utc": "2026-12-02"
+    },
+    "certification": {
+      "file": "switch2-reports.json",
+      "sha256": "f3dc497030f65b339ae7cb095c8f196fbc6f61e1155743427134110efed632e9",
+      "date_utc": "2026-12-02"
+    },
+    "views": {
+      "file": "views.json",
+      "sha256": "63082312e9e9b679ebeb83fe4ebe2f02bef983539fad37403216a85609baa47c",
+      "date_utc": "2026-12-02"
+    },
+    "merge": {
+      "file": "opus-lfc1b-integrate-v4.out.md",
+      "sha256": "7a51bc4f57b53f4b2f89f364c2202b084a07e40bb5b2904ba3c0a267ae9d9ec8",
+      "date_utc": "2026-12-02"
+    },
+    "panel": {
+      "file": "results-2225.md",
+      "sha256": "94c5b777754a315330fec28ed316468c24fab2a844f64b7e9db4cc1763e651c6",
+      "date_utc": "2026-12-02"
+    },
+    "join": {
+      "file": "summary.json",
+      "sha256": "d6a5064bf0c1da73c088700c63d15d923319423cafa0b675d19788756ff54f4b",
+      "date_utc": "2026-12-02"
+    },
+    "metrics": {
+      "file": "METRICS.md",
+      "sha256": "1dc71dbdb87e2360918932c9799674aea97a2b6d56c7bd0c2ea46825d0db30a4",
+      "date_utc": "2026-12-02"
+    },
+    "g1_bars": {
+      "file": "lfc_g1_bars_v4.json",
+      "sha256": "22279dc20858fb5fbf75a9263240d7c587604ba0ca8ee5417d7679789f5115f6",
+      "date_utc": "2026-12-01"
+    },
+    "g2_bars": {
+      "file": "g2_bars_v1.json",
+      "sha256": "a8f5f2996cf2640b75f6e606c027d7681cc73c361cc0e47d19bba8bdcea63ae7",
+      "date_utc": "2026-12-01"
+    },
+    "g1_bins": {
+      "file": "g1-bins.json",
+      "sha256": "838407e12e8bd17b3c1a9dc248b8fa386098e57a59b14530b215521eba2069da",
+      "date_utc": "2026-12-02"
+    },
+    "flops_bins": {
+      "file": "flops-bins.json",
+      "sha256": "d484daba0faf42b76e0c97c5f6060e849cd63c3bfc0e6db99c4803f4b021e330",
+      "date_utc": "2026-12-02"
+    },
+    "ladder": {
+      "file": "opus-lfc1b-ladder-v1.out.md",
+      "sha256": "1ce888a1b08494bf8abc97f5dd5144f24f9774dc515dd8e16542c1a215a4676c",
+      "date_utc": "2026-12-02"
+    },
+    "ladder_join": {
+      "file": "summary.json",
+      "sha256": "ca4500b15920af586f0320bad4d1c791fa047ebb7582e6799fc1b0db3e39059a",
+      "date_utc": "2026-12-02"
+    },
+    "scratch": {
+      "file": "opus-lfc1b-scratch-v4.out.md",
+      "sha256": "5579f3a1f30f8600bff5760482050e7f11c7b01fbf33891702feab9dc797a100",
+      "date_utc": "2026-12-02"
+    },
+    "sidecar": {
+      "file": "opus-lfc1b-sidecar-v1.out.md",
+      "sha256": "ba9e1232a1b08e939cbd7b05be15fc12a9bf34831eeb0ada514e1da67ae903b3",
+      "date_utc": "2026-12-02"
+    },
+    "toybasin": {
+      "file": "opus-lfc1b-toybasin-v1.out.md",
+      "sha256": "6f0000b8b7b790e471da8985f378e28e5a1ee2c0ecb944291ae1e2d796982fea",
+      "date_utc": "2026-12-02"
+    },
+    "pregrok": {
+      "file": "opus-lfc1b-pregrok-v1.out.md",
+      "sha256": "7d2227bb775af139ac7fa5902d897da40c9dd8a8585eed565344ae78a7e6dcc6",
+      "date_utc": "2026-12-02"
+    },
+    "grok": {
+      "file": "opus-lfc1b-grok-v2.out.md",
+      "sha256": "809ca5c8826c11334bee0a9ded853940834743e28b66ee1c54be2372311bc1fb",
+      "date_utc": "2026-12-02"
+    },
+    "grok_base": {
+      "file": "opus-lfc1b-grok-v1.out.md",
+      "sha256": "b716511c20f39d5f705d6432a7f3520dd5cc58169d69aa03b61c52b837c66c33",
+      "date_utc": "2026-12-02"
+    },
+    "compound": {
+      "file": "opus-lfc1b-compound-v2.out.md",
+      "sha256": "ff6bbbf4b293da1c4038e6d8a8fddf3b68eb2929d308a964b16bf8d125f5f479",
+      "date_utc": "2026-12-02"
+    },
+    "compound_base": {
+      "file": "opus-lfc1b-compound-v1.out.md",
+      "sha256": "20b424e81e64a00b11aea1cba89007bf831c798e1fc7f03a52d32d56109aa39b",
+      "date_utc": "2026-12-02"
+    },
+    "architecture_note": {
+      "file": "wiring-switch2.md",
+      "sha256": "9ff7e35d309b761b35118abf08b945fbc617ba7e488635f50a1f8162908d4d1f",
+      "date_utc": "2026-12-02"
+    },
+    "archive_note": {
+      "file": "archive-preview.md",
+      "sha256": "00ef193408ffee1480a62b50efbd4813f3d640a268717433f321bb62c5a5c268",
+      "date_utc": "2026-12-02"
+    },
+    "roundtrip": {
+      "file": "roundtrip.json",
+      "sha256": "f74a6395c1d88f2cd309a3ccebd8d08f9fa9e0e7f989744307fcd8f37d343464",
+      "date_utc": "2026-12-02"
+    },
+    "smoke": {
+      "file": "smoke.json",
+      "sha256": "d9c636cbe5cc37bf45bfdf5eadbfed41646707a63341ada8571a9023462ebe0e",
+      "date_utc": "2026-12-02"
+    },
+    "article_template": {
+      "file": "entry.md.in",
+      "sha256": "f5c45a6b15896f721bc24832a9b5d441b3dafb4222389514e55c7669f707f474",
+      "date_utc": "2026-12-02"
+    },
+    "annex_template": {
+      "file": "studies.md.in",
+      "sha256": "2f484e1c386aa1ef1ff772ad8934fc1ceb3163d6d8d7ec4a613d642facbb0b9a",
+      "date_utc": "2026-12-02"
+    }
+  }
+}

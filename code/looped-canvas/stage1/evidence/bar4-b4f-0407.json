@@ -1,0 +1,270 @@
+{
+ "scope": "stack, full guard deck (railquant-v1 rules)",
+ "grids_kit6": [
+  7,
+  8,
+  9,
+  10,
+  12,
+  13,
+  14,
+  15,
+  17,
+  18,
+  19,
+  20,
+  37,
+  38,
+  39,
+  40,
+  42,
+  43,
+  44,
+  45,
+  47,
+  48,
+  49,
+  50
+ ],
+ "kit6_units": 360,
+ "kit5_q_dropped": 360,
+ "sources": 189,
+ "ungated": [],
+ "dups": 27,
+ "bar": {
+  "frames": {
+   "copy": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.17149858514250885,
+    "min_readout_margin": 0.17149858514250885,
+    "worst_retained": 0.9853126824166033,
+    "worst_setting": "ternary/jitter/1701",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.17149858514250885
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "tables": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.032791291789197645,
+    "min_readout_margin": 0.032791291789197645,
+    "worst_retained": 0.9327410805064433,
+    "worst_setting": "ternary/shift/1702",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.032791291789197645
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "isa": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.004103256939743544,
+    "min_readout_margin": 0.004103256939743544,
+    "worst_retained": 0.8338272556163772,
+    "worst_setting": "ternary/shift/1701",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.004103256939743544
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "bind": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.19611613513818404,
+    "min_readout_margin": 0.19611613513818404,
+    "worst_retained": 0.80912374866472,
+    "worst_setting": "ternary/shift/1703",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.19611613513818404
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "countsort": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.196116135138184,
+    "min_readout_margin": 0.196116135138184,
+    "worst_retained": 0.926252633783791,
+    "worst_setting": "ternary/shift/1701",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.196116135138184
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "dyck": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.19611613513818402,
+    "min_readout_margin": 0.19611613513818402,
+    "worst_retained": 0.8862169230586983,
+    "worst_setting": "ternary/shift/1703",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.19611613513818402
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "chase": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.012435400084345176,
+    "min_readout_margin": 0.012435400084345176,
+    "worst_retained": 0.9545934960308553,
+    "worst_setting": "ternary/shift/1703",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.012435400084345176
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   },
+   "editdist": {
+    "grids": 51,
+    "complete": true,
+    "error_free": 51,
+    "min_margin": 0.012435400084345176,
+    "min_readout_margin": 0.012435400084345176,
+    "worst_retained": 0.9819453052658952,
+    "worst_setting": "ternary/shift/1703",
+    "ternary_act8": {
+     "grids": 10,
+     "error_free": 10,
+     "min_margin": 0.012435400084345176
+    },
+    "floors": {
+     "tests": {
+      "origin": true,
+      "state/1701": true,
+      "state/1702": true,
+      "state/1703": true,
+      "weight/1701": true,
+      "weight/1702": true,
+      "weight/1703": true
+     },
+     "measured": 7,
+     "ok": true
+    },
+    "ok": true
+   }
+  },
+  "complete": true,
+  "ok": true
+ },
+ "kit6_grids": {
+  "landed": 192,
+  "error_free": 192,
+  "min_margin": 0.004103256939743544,
+  "worst_retained": 0.80912374866472
+ }
+}

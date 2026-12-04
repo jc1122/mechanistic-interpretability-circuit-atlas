@@ -1,0 +1,45 @@
+{
+  "format": "atlas-lfc/1",
+  "weights": "exports/198978aff0ccedf4/block.safetensors",
+  "identity": {
+    "file_sha256": "198978aff0ccedf4a6c28f32b972275ad75213e2667cbe2ec4c9e305f17d725d",
+    "payload_sha256": "e7c31a9f846f38e69c0efbd0ecaa9e61e9152a433f7e72a23b42e5ab67babf6b",
+    "semantic_header_sha256": "0568e7e9c66259ca5d9c4b1edd9aba7b24518be821ba60bea082b61ccef1c615"
+  },
+  "config": {
+    "mode": "language",
+    "vocab_size": 466,
+    "vocab_sha256": "9a1fddfe75edc569a096754a6b15f989d847e279845234e80dd4bc33903aa5a2",
+    "pad": 0,
+    "mask": 1,
+    "width": 6176,
+    "heads": 386,
+    "depth": 16,
+    "bank_size": 1,
+    "mlp_mult": 1,
+    "tied": false,
+    "rope_base": 10000.0,
+    "light_bank": 0,
+    "light_mult": 0,
+    "light_slots": 0,
+    "unshuffled": false,
+    "cold": false,
+    "pos_max_index": 256,
+    "rope": "on",
+    "bank_init": "random",
+    "bank_init_from": null,
+    "done_slot": true,
+    "switch_chart": "switch/2:copy.v3+tables.peak.v3+isa.peak.public.v3+bind.el4+countsort.el1+dyck.el1+chase.cd2+editdist.cd2"
+  },
+  "companions": {},
+  "runtime": "kits/b7643c35317e6b2c",
+  "runtime_lock": "kits/b7643c35317e6b2c/files.json",
+  "runtime_lock_sha256": "b7643c35317e6b2c1129e94c537d208cc1ea9c09433688ed9fd1f7528bca0ae3",
+  "deck": "deck.json",
+  "deck_sha256": "39ebb91c2215e24f5338f29aa8ba2fe58e1d2b4f8d84a3b30d1eca61ca9524c3",
+  "tools": {
+    "load.py": "b2ed7a7a8c2d3fc233ff79cda0e9b82549c001eb0b68b9ebe9bde9b3f48c8a37",
+    "test_roundtrip.py": "e41f5e23506291a273a2a0ecdce80a49764e7b5fe2162922623044e975610382",
+    "reproduce.py": "f703d199611bb19b9cffa33df8f8ef4b4c6643650a76264962587b35f9a4f9ea"
+  }
+}

@@ -1,6 +1,6 @@
 # Code
 
-This folder holds the code of the atlas under the MIT licence ([LICENSE](LICENSE)). It reruns the five entries below on CPU, and the accuracy-estimation study of [METHODS §10](../METHODS.md#10-estimating-a-networks-accuracy-with-rank-coordinate-randomised-quasi-monte-carlo) at reduced budget. The other entries publish their networks, test sets and
+This folder holds the code of the atlas under the MIT licence ([LICENSE](LICENSE)). It reruns the five training entries below on CPU, the looped-canvas parity check, and the accuracy-estimation study of [METHODS §10](../METHODS.md#10-estimating-a-networks-accuracy-with-rank-coordinate-randomised-quasi-monte-carlo) at reduced budget. The other entries publish their networks, test sets and
 recorded accuracies on [Hugging Face](https://huggingface.co/jc1122/circuit-atlas-nets); their code is not ported yet.
 
 ## Install
@@ -24,6 +24,7 @@ Run from this folder.
 | [compare-counts](../entries/compare-counts.md) | `python run.py atlas --task compare_counts --frac 0.4 --seeds 0 1 2 3 4 5 6 7 8 9` |
 | [open-bracket-count](../entries/open-bracket-count.md) | `python run.py atlas --task open_count --frac 0.8 --seeds 0 1 2 3 4 5 6 7 8 9` |
 | [base-conversion](../entries/base-conversion.md) | `python run.py convert check`, then `python run.py convert --variant hex2bin --fmt A --rung part --seeds 0 1 2 3 4 5 6 7 8 9` |
+| [Looped canvas](../entries/looped-canvas.md) | `python looped-canvas/stage1/deck.py` (the certified stack's seven parity tiles against the certification reference; fetches the weights from Hugging Face; not a rerun of the gates); see the [package](looped-canvas/README.md) |
 | [METHODS §10](../METHODS.md#10-estimating-a-networks-accuracy-with-rank-coordinate-randomised-quasi-monte-carlo) | `python -m unittest test_rank_rqmc`, then `python rank_rqmc.py reproduce` (one row of Table 10.4 at reduced budget) |
 
 Controls (`--kind random --probe`, `--kind scalar`) and the other fractions or variants are listed in Section 2.4 (Reproduction) of

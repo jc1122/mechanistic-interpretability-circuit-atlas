@@ -21,7 +21,7 @@ and individual neurons are omitted. Only the answer stage learns. The formula is
 2. [Binary multiplication](entries/multiplication.md). Writing running sums helps, yet a working readout does not verify the mechanism.
 3. [Rounded decay](entries/euler-decay-ode.md). Every final run falls short of exact match on a simple shrinking-number rule.
 
-Browse all [41 entries by topic](INDEX.md), look up a [plain-language term](GLOSSARY.md#first-words), or inspect the
+Browse all [entries by topic](INDEX.md), look up a [plain-language term](GLOSSARY.md#first-words), or inspect the
 [evidence and limits](#main-findings). For reuse, follow the [code and archive guide](#reuse-and-reproducibility).
 This is a living research collection, not a peer-reviewed benchmark or a set of deployment-ready solvers.
 
@@ -138,6 +138,7 @@ splits. Read each entry's archive subsection before reuse.
 - [dyck-k-and-agreement](entries/dyck-k-and-agreement.md): bracket-state pointer needs an unidentified partner; agreement exploits first-noun placement
 - [counter-languages](entries/counter-languages.md): ratio counts and prefix violations solve membership; one final circuit fails verification
 - [binding-coreference](entries/binding-coreference.md): one head attends to the referent; every tested type-level circuit fails complement resampling
+- [looped-canvas](entries/looped-canvas.md): prompt-selected frames repair a shared canvas; a separate test checks whether DONE is truthful
 
 ### Symbolic mathematics
 - [polynomial-add-mul](entries/polynomial-add-mul.md): coefficient sums learned; multiplication improves with frozen product gates, without exact success
@@ -259,7 +260,7 @@ The full commands per entry are in [code/README.md](code/README.md).
 
 The atlas is work in progress. The entries include published updates through 2026-11-13. The two external-zoo entries are dated snapshots, not automatically updated counts: second-argmax ends at analysis iteration 61 and median at iteration 22, both with the 2026-11-14 specificity audit applied. Each entry states its own last run, evaluation criterion, archive coverage and unresolved tests. Five entries rerun from `code/`; the others link archived networks and recorded checks, with code not yet ported. How the atlas was made (one author, with LLM agents working under a written protocol) is described in [METHODS.md](METHODS.md#how-this-was-made).
 
-The earlier UX snapshot covered 31 transformer tasks, with three called solved, 27 partly solved and one unsolved, and last runs dated 2026-11-04 to 2026-11-08. It reported no entry meeting the full verification rule. Those are historical snapshot claims, not totals for the current 41-entry catalogue; later entries add accepted forms, explicit negative results and external zoos. Current verdicts and their scopes are listed per entry in [INDEX.md](INDEX.md).
+The earlier UX snapshot covered 31 transformer tasks, with three called solved, 27 partly solved and one unsolved, and last runs dated 2026-11-04 to 2026-11-08. It reported no entry meeting the full verification rule. Those are historical snapshot claims, not totals for the current catalogue; later entries add accepted forms, explicit negative results and external zoos. Current verdicts and their scopes are listed per entry in [INDEX.md](INDEX.md).
 
 ## Cite and license
 

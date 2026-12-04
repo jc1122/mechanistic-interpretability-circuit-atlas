@@ -1,0 +1,32 @@
+{
+ "_comment": "WBS 1.7 v4 (owner 12-01): errors compound, so aim at 100%; every v3 floor of .95 is raised to .995 (pass gain unchanged). Certification: rows per bin >= 1024 at 2x and 4x need, so 0 errors bounds the error at <=0.3% (95% one-sided, rule of three) and 99.5% observed is meaningful. Trained-candidate screens may use 256 rows; the deciding read must use 1024+.",
+ "isa_exact": {
+  "val_overall": 0.995,
+  "ood_overall": 0.995
+ },
+ "isa_v2_exact": {
+  "val_overall": 0.995,
+  "ood_overall": 0.995
+ },
+ "parsing": {
+  "copy": 0.995,
+  "reverse": 0.995,
+  "chase": 0.995,
+  "s5_table": 0.995,
+  "z60_table": 0.995,
+  "add_table": 0.995,
+  "dyck": 0.995,
+  "count": 0.995,
+  "sort": 0.995,
+  "bind": 0.995
+ },
+ "recast": {
+  "copy": 0.995,
+  "reverse": 0.995,
+  "one_hop_chase": 0.995,
+  "add_2digit": 0.995
+ },
+ "pass_gain_pp": {
+  "isa_val": 1.0
+ }
+}

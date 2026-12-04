@@ -1,0 +1,823 @@
+{
+ "rule": "frame-local role groups: frame_of(name) + \"/\" + type(owner).leaf (a4c.py, railquant-v1 A4b repair)",
+ "literal_rule": "row_scale",
+ "groups": 74,
+ "parameters": 77,
+ "multi": {
+  "copy/SharedElectrodes.gain": [
+   "ends.embed.part.copy.gain",
+   "ends.readout.part.copy.gain"
+  ],
+  "isa/SharedElectrodes.gain": [
+   "ends.embed.part.isa.gain",
+   "ends.readout.part.isa.gain"
+  ],
+  "tables/SharedElectrodes.gain": [
+   "ends.embed.part.tables.gain",
+   "ends.readout.part.tables.gain"
+  ]
+ },
+ "table": {
+  "bind/ElectrodeWriter.gain": [
+   {
+    "name": "blocks.0.frames.bind.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/GenAddressChips.amplitude": [
+   {
+    "name": "ends.pos.part.bind.amplitude",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/GenSymbolChips.amplitude": [
+   {
+    "name": "ends.embed.part.bind.amplitude",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/SharedElectrodes.gain": [
+   {
+    "name": "ends.readout.part.bind.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.bind.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "bind/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.bind.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/SharedPilotKV.key": [
+   {
+    "name": "blocks.0.frames.bind.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "bind/SharedPilotKV.value": [
+   {
+    "name": "blocks.0.frames.bind.kv.value",
+    "numel": 1,
+    "values": [
+     4.0
+    ]
+   }
+  ],
+  "bind/SharedPilotO.gain": [
+   {
+    "name": "blocks.0.frames.bind.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "bind/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.bind.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "chase/DyadicSeal.gain": [
+   {
+    "name": "blocks.0.frames.chase.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/GenAddressChips.amplitude": [
+   {
+    "name": "ends.pos.part.chase.amplitude",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/PacketAxes.gain": [
+   {
+    "name": "ends.embed.part.chase.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/PinnedU.gain": [
+   {
+    "name": "ends.readout.part.chase.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.chase.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "chase/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.chase.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/SharedPilotKV.key": [
+   {
+    "name": "blocks.0.frames.chase.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "chase/SharedPilotKV.value": [
+   {
+    "name": "blocks.0.frames.chase.kv.value",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/SharedPilotO.gain": [
+   {
+    "name": "blocks.0.frames.chase.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "chase/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.chase.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "copy/LevelWriter.gain": [
+   {
+    "name": "blocks.0.frames.copy.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedBusOutput.gain": [
+   {
+    "name": "blocks.0.frames.copy.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedElectrodes.gain": [
+   {
+    "name": "ends.embed.part.copy.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   },
+   {
+    "name": "ends.readout.part.copy.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.copy.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "copy/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.copy.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedKV.key": [
+   {
+    "name": "blocks.0.frames.copy.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "copy/SharedKV.value": [
+   {
+    "name": "blocks.0.frames.copy.kv.value",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedPosition.gain": [
+   {
+    "name": "ends.pos.part.copy.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "copy/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.copy.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "countsort/ElectrodeWriter.gain": [
+   {
+    "name": "blocks.0.frames.countsort.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "countsort/SharedElectrodes.gain": [
+   {
+    "name": "ends.readout.part.countsort.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "countsort/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.countsort.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "countsort/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.countsort.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "countsort/SharedPilotKV.key": [
+   {
+    "name": "blocks.0.frames.countsort.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "countsort/SharedPilotKV.value": [
+   {
+    "name": "blocks.0.frames.countsort.kv.value",
+    "numel": 1,
+    "values": [
+     4.0
+    ]
+   }
+  ],
+  "countsort/SharedPilotO.gain": [
+   {
+    "name": "blocks.0.frames.countsort.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "countsort/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.countsort.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "dyck/ElectrodeWriter.gain": [
+   {
+    "name": "blocks.0.frames.dyck.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "dyck/SharedElectrodes.gain": [
+   {
+    "name": "ends.readout.part.dyck.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "dyck/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.dyck.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "dyck/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.dyck.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "dyck/SharedPilotKV.key": [
+   {
+    "name": "blocks.0.frames.dyck.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "dyck/SharedPilotKV.value": [
+   {
+    "name": "blocks.0.frames.dyck.kv.value",
+    "numel": 1,
+    "values": [
+     4.0
+    ]
+   }
+  ],
+  "dyck/SharedPilotO.gain": [
+   {
+    "name": "blocks.0.frames.dyck.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "dyck/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.dyck.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "editdist/DyadicSeal.gain": [
+   {
+    "name": "blocks.0.frames.editdist.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "editdist/PinnedU.gain": [
+   {
+    "name": "ends.readout.part.editdist.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "editdist/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.editdist.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "editdist/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.editdist.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "editdist/SharedPilotKV.key": [
+   {
+    "name": "blocks.0.frames.editdist.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "editdist/SharedPilotKV.value": [
+   {
+    "name": "blocks.0.frames.editdist.kv.value",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "editdist/SharedPilotO.gain": [
+   {
+    "name": "blocks.0.frames.editdist.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "editdist/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.editdist.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "isa/LevelWriter.gain": [
+   {
+    "name": "blocks.0.frames.isa.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     2.0
+    ]
+   }
+  ],
+  "isa/PublicFold.contrast": [
+   {
+    "name": "blocks.0.frames.isa.root.contrast",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedBusOutput.gain": [
+   {
+    "name": "blocks.0.frames.isa.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedElectrodes.gain": [
+   {
+    "name": "ends.embed.part.isa.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   },
+   {
+    "name": "ends.readout.part.isa.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.isa.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "isa/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.isa.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedKV.key": [
+   {
+    "name": "blocks.0.frames.isa.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "isa/SharedKV.value": [
+   {
+    "name": "blocks.0.frames.isa.kv.value",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedPosition.gain": [
+   {
+    "name": "ends.pos.part.isa.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "isa/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.isa.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ],
+  "shared/GenScopeChips.amplitude": [
+   {
+    "name": "ends.embed.part.scope.amplitude",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "shared/GenScopePosition.amplitude": [
+   {
+    "name": "ends.pos.part.scope.amplitude",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/LevelWriter.gain": [
+   {
+    "name": "blocks.0.frames.tables.mlp.2.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedBusOutput.gain": [
+   {
+    "name": "blocks.0.frames.tables.out.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedElectrodes.gain": [
+   {
+    "name": "ends.embed.part.tables.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   },
+   {
+    "name": "ends.readout.part.tables.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedHinge.bias": [
+   {
+    "name": "blocks.0.frames.tables.mlp.0.bias",
+    "numel": 1,
+    "values": [
+     -0.125
+    ]
+   }
+  ],
+  "tables/SharedHinge.gain": [
+   {
+    "name": "blocks.0.frames.tables.mlp.0.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedKV.key": [
+   {
+    "name": "blocks.0.frames.tables.kv.key",
+    "numel": 1,
+    "values": [
+     8.0
+    ]
+   }
+  ],
+  "tables/SharedKV.value": [
+   {
+    "name": "blocks.0.frames.tables.kv.value",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedPosition.gain": [
+   {
+    "name": "ends.pos.part.tables.gain",
+    "numel": 1,
+    "values": [
+     1.0
+    ]
+   }
+  ],
+  "tables/SharedQ.amplitude": [
+   {
+    "name": "blocks.0.frames.tables.q.amplitude",
+    "numel": 1,
+    "values": [
+     16.0
+    ]
+   }
+  ]
+ },
+ "literals": [
+  {
+   "net": "block",
+   "module": "ends.norm.part.copy",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.norm.part.tables",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.norm.part.isa",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.norm.part.bind",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.norm.part.countsort",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.norm.part.dyck",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.copy",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 6.791427636082662,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.tables",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 11.763097721622565,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.isa",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 9.60452907082355,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.bind",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 5.881548860811282,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.countsort",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 6.791427636082662,
+   "rule": "row_scale"
+  },
+  {
+   "net": "block",
+   "module": "ends.readout.part.dyck",
+   "cls": "SharedElectrodes",
+   "attr": "_a4c_rg",
+   "value": 11.763097721622565,
+   "rule": "row_scale"
+  },
+  {
+   "net": "part",
+   "module": "ends.norm",
+   "cls": "VoltageNorm",
+   "attr": "_a4c_c87",
+   "value": 1.1428571428571428,
+   "rule": "row_scale"
+  },
+  {
+   "net": "part",
+   "module": "ends.readout",
+   "cls": "Electrodes",
+   "attr": "_a4c_rg",
+   "value": 9.60452907082355,
+   "rule": "row_scale"
+  }
+ ]
+}

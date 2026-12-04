@@ -1,0 +1,29 @@
+{
+  "gate": "G2-stage2-v1",
+  "route_seeds": [1, 2],
+  "multipliers": [2, 4],
+  "exact_floor": 0.995,
+  "screen_rows_per_bin": 256,
+  "deciding_rows_per_bin": 1024,
+  "_comment": "new_bins maps each predeclared size to public native need. Judge each seed, bin and endpoint separately. Bypass at/above the floor precludes a depth claim, regardless of skill status.",
+  "new_bins": {
+    "mult": {"val": {"1x1": 7, "4x4": 22, "16x16": 82}, "ood": {"8x16": 74, "24x24": 122}},
+    "chase": {"val": {"m8/k1": 4, "m20/k8": 18, "m52/k32": 66, "m88/k64": 130, "m117/k112": 226}, "ood": {"m116/k96": 194, "m122/k118": 238}},
+    "isaloop": {"val": {"t1": 22, "t10": 166, "t32": 530}, "ood": {"t64": 1054}},
+    "editdist": {"val": {"1x1": 2, "4x4": 8, "8x16": 24, "16x16": 32}, "ood": {"16x8": 24, "24x8": 32}}
+  },
+  "regression": {
+    "bars": "../aem_rllm_20261122/lfc_g1_bars_v4.json",
+    "sha256": "22279dc20858fb5fbf75a9263240d7c587604ba0ca8ee5417d7679789f5115f6",
+    "parsing": {
+      "chase": ["m7/k4", "m8/k4", "m10/k5", "m10/k6", "m21/k7", "m21/k8"],
+      "add_table": ["t4", "t8", "t16"],
+      "bind": ["val/n4", "val/n8", "val/n16", "ood/n24", "ood/n32"]
+    },
+    "chase_hop_multiplicities": {"1": 6, "2": 6, "3": 6, "4": 2, "5": 1, "6": 1, "7": 1, "8": 1},
+    "isa_config": {"length": 16, "registers": 6, "min_steps": 1, "max_steps": 16},
+    "isa_val_steps": [4, 16],
+    "recast": ["one_hop_chase", "add_2digit"],
+    "_comment": "All stock G1 bins/hops for the named parsers; v1/v2 val_overall on these fixed step bins only, v1 isa_val pass-gain (pp), v2 STI/CALL/RET coverage and whole recast problems. No whole-language certificate. ISA need = 4 passes per instruction, no settle."
+  }
+}

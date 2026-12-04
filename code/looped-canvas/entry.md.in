@@ -1,0 +1,187 @@
+# Looped canvas for symbolic tasks
+
+The same block can reverse a string, follow pointers or execute a register program. Between passes it rewrites a [scratchpad](../GLOSSARY.md#task-formats), a sequence of soft symbols that can be read again without changing the prompt. The certified stage-1 stack, a narrower hand-built block with three guards on its DONE signal ([§5.3](#53-certified-stage-1-stack)), meets every gating test (correctness, repair, robustness, quantisation and truthful stop) on **all 12 skills** at the deciding grade of 1,024 rows per bin. The earlier `${edition}` preview block met them on ${tally}; ${decision}
+
+| Fact | Value |
+|---|---|
+| Task | Solve a symbolic problem and mark the canvas DONE only when the answer and working are valid |
+| Input → output example | Reverse `a b c d` → `d c b a`, then EMPTY in unused answer slots |
+| Model | Looped Lingua Franca Canvas (LFC). Certified block: residual width 3456, 216 heads, nominal depth 16, plus three guard files. Preview block: residual width ${width}, ${heads} heads, nominal depth ${depth} |
+| Rungs and seeds | Hand-built weights; paired route seeds ${seeds} on the same examples. Separate students were trained from scratch. |
+| Closed form status | None for the learned solutions under the [atlas acceptance rule](../GLOSSARY.md#verifying-a-circuit); the deployed block is specified by construction |
+| Status | Certified stack: solved at the stage-1 grade (12 of 12 skills, every gating test; gate joins 2026-12-04). Preview block: ${status} (${tally}); gate report ${merge_date} |
+| Weights | Certified stack: five safetensors files on [Hugging Face](https://huggingface.co/jc1122/circuit-atlas-nets/tree/81fcd2233edf44e45f83670b34c603d19d3b3ab7/looped-canvas), revision `81fcd223`, pinned with the runtime in [stack.json](../code/looped-canvas/stage1/stack.json). The preview export is not published; its SHA-256 is pinned in the [manifest](../code/looped-canvas/manifest.json). |
+| Reproduce | [CPU commands](#24-reproduction): the certified stack's parity deck; the preview's one row per skill. Neither is the certification panel |
+
+## 1. Task and data
+
+Each row represents one problem. The public generator fixes the prompt, scratch capacity and answer capacity before labelling the answer. For example, reversing `a b c d` writes `d c b a` followed by EMPTY. Exactness requires the *whole* answer, including all unused slots. A correct answer with incorrect working cannot earn DONE. Bins fix a geometry such as word length or number of instructions. Validation samples rows within bins; the checks are not exhaustive and the route seeds do not give independent draws of the problems.
+
+*Table 1. Skills and the answers required by their public wires.*
+
+| Skill | Input and answer |
+|---|---|
+| Copy | Reproduce the input letters in order. |
+| Reverse | Reproduce the letters in reverse order. |
+| ADD table | Match two encoded digits to a record before GET; copy its encoded carry and units fields. |
+| S5 table | Look up a pair in a relabelled permutation-composition table; return the record's value. |
+| Z60 table | Look up a pair in a relabelled modular-addition table; return the record's value. The codebook changes between problems, so arithmetic on fixed token IDs is insufficient. |
+| ISA | Execute the decimal register machine from its supplied program and initial state; return the requested register at HALT. The extended instruction set includes indirect stores and calls with returns. |
+| Bind | Read the **last** value written for the queried key. |
+| Count | Count the requested letter in the word, excluding header and query; emit a two-digit decimal count. |
+| Sort | Return the digits in ascending order, preserving multiplicities. |
+| Dyck | For every bracket, write the zero-based index of its partner as a two-digit field. The generator supplies a balanced typed word. |
+| Chase | Follow the supplied successor map from each queried start for its requested number of hops; return all destinations in the given decimal field widths. |
+| Edit distance (ED) | Compute the Levenshtein distance of the two words. Interior scratch cells carry distances; boundaries are supplied by position. This is a companion panel, not an original G1 bin. |
+
+## 2. Model
+
+### 2.1 Architecture and canvas interface
+
+The loader restores residual width ${width}, ${heads} heads and nominal depth ${depth} from the file header. The bank size is ${bank_size}; the depth field does not count independently fitted layers. The vocabulary has ${vocab_size} IDs and segment position indices are capped at ${pos_max_index}. The [header and runtime lock](../code/looped-canvas/manifest.json) pin the chart, vocabulary and constructor together.
+
+The input is a batch of integer `tokens` and `kind` arrays of identical shape. The roles are PAD (0), fixed prompt (1), scratch (2) and answer (3). The marked wire prepends `[MASK:STATUS]`, role 4; STATUS is never an answer. Missing cells start at MASK. Every tick keeps fixed tokens fixed. At writable positions, the decoder returns probabilities over the vocabulary and the next input is the probability-weighted embedding plus the segment position. No gold token, checker result or external pass counter feeds the update. For G1, the observer reads the full-vocabulary argmax at answer slots. For repair it also checks the scratch and answer predicates and the status of the **post-tick** canvas. Only HALTED at the STATUS position means DONE; EMPTY there is WAIT. A WAIT on a valid canvas before its recovery deadline is allowed.
+
+### 2.2 Frozen and trained parts
+
+The hand-built block and its input and output stages are frozen. ${layout} ${size} The science results in Section 4 refer to other networks, not fine-tuning of these published weights.
+
+### 2.3 Training and controls
+
+No optimiser was used for this export. The blank control bypasses the bank of the **same** model but retains the input, position, output and soft-feedback stages, the pass budget and the seeds. It tests bank use, not the necessity of a particular head or the minimum number of passes. The width study varies the layout; the from-scratch studies vary architecture, data, regularisation or training order. Their distinct denominators are retained in the [study tables](../code/looped-canvas/STUDIES.md).
+
+### 2.4 Reproduction
+
+Run from `code/` with CPU PyTorch, NumPy and safetensors installed. The certified stack also needs `huggingface_hub` to fetch its weights:
+
+```sh
+python looped-canvas/stage1/deck.py
+```
+
+It checks every file of the [certification runtime](../code/looped-canvas/stage1/README.md) against its pinned list, downloads the five files at the pinned revision and checks their SHA-256, installs the whole stack on the block and reruns the seven certification parity tiles from a blank canvas: three clean tiles, and four tiles that must make the prompt, twin, gate and segment guards fire. It passes when the argmax ids at every tick, the row tokens and every guard counter equal the recorded certification reference, and every firing tile fired. It is a parity check of the shipped files and runtime, not a rerun of the gates.
+
+The first three commands below concern the preview block and need its export at the manifest's weights path, which is not published; the last checks this article. There is no network access at inference.
+
+```sh
+python looped-canvas/load.py
+python looped-canvas/test_roundtrip.py
+python looped-canvas/reproduce.py
+python looped-canvas/render.py --check
+```
+
+The first command prints the verified config. The second saves a fresh safetensors file, reloads it and compares the architecture, metadata and every tensor byte. The third generates one blank row per skill and scores both reads at the public clock, first normally and then with the bank bypassed. For ED it uses the companion edit-distance generator. Inspect `rows[].paired[].exact` and `skip_exact`; `done` is a separate observation, not an early exit. The recorded light check had ${smoke_n}/${smoke_n} skills exact at both reads on both seeds, with no bypass hits. It does not retest repair, perturbation grids or length extrapolation. The last command checks the rendered article against its frozen evidence inputs.
+
+### 2.5 Archive
+
+The checkpoint is a task-specific safetensors archive, not a Transformers model or a resumable training state. Its SHA-256 is `${weight_sha}`. On CPU the [round trip](../code/looped-canvas/evidence/roundtrip.json) preserved ${tensors}/${tensors} state tensors (including ${buffers} persistent buffers), all metadata, the semantic header and the tensor payload. Ordering of metadata keys can change the re-export's file hash. The [smoke receipt](../code/looped-canvas/evidence/smoke.json) pins the same manifest and row hashes. It used Python ${python}, PyTorch ${torch}, safetensors ${safetensors} and NumPy ${numpy}. Training checkpoints and individual student weights are not included.
+
+Networks: huggingface.co/jc1122/circuit-atlas-nets/tree/main/looped-canvas (the certified stack; pinned revision `81fcd2233edf44e45f83670b34c603d19d3b3ab7`). Each of the five members passed the same round trip on CPU: archive, deployed loader, model rebuilt from the header alone, fresh safetensors file, loader again; tensors, metadata, architecture and alias topology were equal ([receipt](../code/looped-canvas/stage1/evidence/roundtrip.json)). The preview paragraph above describes the `${edition}` export, not the certified stack.
+
+## 3. Hand-built solution
+
+${architecture_note}
+
+```mermaid
+flowchart TD
+  accTitle: One pass on the symbolic canvas
+  accDescr: The fixed problem selects a skill frame. It reads the prompt and the current soft draft, writes the answer and working, and returns a soft draft to the next pass. STATUS is observed, not a loop control.
+  P["Fixed prompt and slot kinds"] --> S["Read scope from the prompt"]
+  S --> F["Run the selected skill frame"]
+  X["Current embedded draft"] --> F
+  F --> C["Decode scratch, answer and STATUS"]
+  C --> X
+```
+
+*Figure 1. The input selects a frame and the decoder writes the next draft. All components of the hand-built path are fixed; there is no partly trained component in this diagram.*
+
+## 4. What training finds
+
+### 4.1 Width and skill mixtures trained from scratch
+
+${scratch_result} ${scratch_curve} At wider rungs the mixture study did not repeat enough fit seeds to resolve a width effect. Seen and fresh scores must be read together: a pool can be memorised without supplying the algorithm for a new prompt.
+
+${sidecar_result} ${sidecar_joint} ${sidecar_limit} ${scratch_norm} Averaging the separately trained children of the same starting model did not reproduce joint training. See the [single-skill and superposition results](../code/looped-canvas/STUDIES.md#single-skills-and-mixtures), including cut-off runs.
+
+### 4.2 Representation and late generalisation
+
+${toy_result} ${toy_limit} These are measurements on a running-sum toy adder. They do not measure a veto in the merged block.
+
+The modular-arithmetic study looked for grokking, a delayed jump in fresh accuracy after memorisation. Its ordinary residue pairs differ from the relabelled lookup tables on the stage-one wire. At weight decay ${wd}, ${grok_data} ${pregrok_result} ${pregrok_limit} ${catchment}
+
+${grok_modes} Fresh-row radius often widened after onset under constant-rate AdamW with weight decay. This is a sampled radius, not evidence that the optimiser found the hand-built implementation. ${grok_limit} The [regime table](../code/looped-canvas/STUDIES.md#late-generalisation) includes narrowing as well as widening runs.
+
+### 4.3 Compound skills
+
+Mirror appends the reversal of a word to its copy. ${compound_start} ${compound_result} ${compound_reuse} The [paired replay comparison](../code/looped-canvas/STUDIES.md#compound-skills) separates updates from the number of examples of mirror itself.
+
+## 5. Mechanism and verification
+
+### 5.1 What passed on the merged block
+
+${screen} ${blank} ${standalone} The stock parsing floor is ${g1_floor}; the hand-build additionally aims for no whole-answer misses. ${recovery} Strict recovery means no false DONE on any observed tick and exact working, answer and DONE from `need + c` through the hold horizon.
+
+*Table 2. Merged-block gate report. A1 counts exact blank bins at both reads and long-panel bins; ISA reports bin-seed cells. A2 and A3 count strict row trials. A4 counts exact settings of the corresponding frame (shared among sibling tasks). B1 counts false DONE on the gate decks, not unique programs.*
+
+${gates}
+
+${robustness_criterion}. ${well} ${quant} The grids include row INT8 and ternary weights, shifted/dithered grids, stochastic rounding, scale jitter and activation INT8. ${retention_bar} ${parity} Agreement on writable rows is the comparison; prompt rows need not have identical logits.
+
+${gap}
+
+### 5.2 Width ladder of the hand-built block
+
+*Table 3. ${ladder_stamp}: the width study's own report, including unfinished tests. D4 is merged width divided by the sum of part widths. E1 tests parity with the separate computations. R/W denotes recovery and robustness. A dash means not reported here, not a pass.*
+
+${rungs}
+
+${ladder_finding} ${ladder_cause} A rung marked running had no deciding result in this snapshot. The [full build ladder](../code/looped-canvas/STUDIES.md#compiled-widths) lists the clean replay even for rungs without a quantisation verdict. Neither clean replay nor a smaller width selects a final release.
+
+### 5.3 Certified stage-1 stack
+
+The certified stack is rung Q1 of the width ladder (D3456, the narrowest rung that keeps every bar) with three guards installed on the same readout, in this order: the ISA frame veto (with the ISA standalone part as its twin template), the prompt veto and the segment veto. The frame veto withholds DONE when a twin of the ISA frame or its margin gate disagrees; the prompt veto withholds DONE when the prompt breaks its frame's alphabet or one-operation rule; the segment veto withholds DONE on a canvas with more than one prompt run. Every gate reads 1,024 rows per bin on the deciding stream, both route seeds, FP32 with TF32 and reduced-precision reductions off.
+
+*Table 4. Gates of the certified stack, per frame (copy covers copy and reverse; tables covers ADD, S5 and Z60; countsort covers count and sort). [Gate join](../code/looped-canvas/stage1/evidence/gates-j-0631.md) 2026-12-04 06:31 CET; [bar-4 join](../code/looped-canvas/stage1/evidence/bar4-b4f-0407.json) 04:07 CET.*
+
+| Gate | copy | tables | ISA | bind | countsort | Dyck | chase | ED |
+|---|---|---|---|---|---|---|---|---|
+| G1 v4 bins exact (misses, bypass held) | 122/122 (0, 0) | 12/12 (0, 0) | 42/42 (0, 0) | 5/5 (0, 0) | 10/10 (0, 0) | 5/5 (0, 0) | 8/8 (0, 0) | companion (R blank) |
+| A2 repair, strict rows (false DONE 0 throughout) | 138,240 | 248,832 | 61,440 | 55,296 | 110,592 | 55,296 | 122,880 | 362,496 |
+| A3 wells, strict rows (false DONE 0) | 36,864 | 73,728 | 24,576 | 12,288 | 24,576 | 12,288 | 36,864 | 49,152 |
+| Noise gain ≤ .95 (trials; peak gain 0) | 9 | 18 | 6 | 3 | 6 | 3 | 9 | 12 |
+| Bar 4: whole stack, 51 quantised grids exact | 51/51 | 51/51 | 51/51 | 51/51 | 51/51 | 51/51 | 51/51 | 51/51 |
+| Bar 4: Gaussian floors (origin, 3 state, 3 weight) | 7/7 | 7/7 | 7/7 | 7/7 | 7/7 | 7/7 | 7/7 | 7/7 |
+| Bar 4: minimum margin | .171 | .033 | .004 | .196 | .196 | .196 | .012 | .012 |
+| Bar 4: worst retained margin (≥ .5) | .985 | .933 | .834 | .809 | .926 | .886 | .955 | .982 |
+| A5 first failing doubling, up to 128× need | none | none | none | none | none | none | none | none |
+| A6 hold at 10× and 100× | exact | exact | exact | exact | exact | exact | exact | exact |
+
+Coverage: 3,199 of 3,199 gate units and 204 of 204 G1 bins. Every A2 row is strict (answer and working valid at the deadline) and every repair tile has 0 false DONE. Bar 4 projects the **whole stack** onto each of the 51 settings (nearest, shift, stochastic and jitter grids; seeds 1701–1703; INT8 rows and ternary; activation INT8 on and off): block gains by role group, block buffers and guard constants as bit electrodes, and guard thresholds by role. It found 360 of 360 units exact, with 5.80 M DONE claims, 0 vetoed and 0 wrong answers. The segment veto passed 28/28 abstention and 24/24 exactness tests. The ISA known-answer test is kept as recorded FP32 state (384 runs, 0 fails); it could not be re-recorded on a quantised grid. The C1–C3 basin radii remain partial and are not a gate.
+
+*Table 5. Quantisation rule of the certified stack (bar 4). [Role groups](../code/looped-canvas/stage1/evidence/role-groups.json).*
+
+| Element | Rule |
+|---|---|
+| Block gains (77 scalars) | 74 frame-local role groups, key = frame + owner class + leaf; one grid row per group. Three groups have more than one member (the `SharedElectrodes.gain` of copy, ISA and tables). |
+| Block buffers | Integer and dyadic constants as bit electrodes, each bit ±1 on the setting's grid, decoded by sign; the decode must equal the original (223,494 bits). |
+| Guard files | The same bit-electrode rule (part 14,887 integer + 932 dyadic bits; frame veto 17,435 + 933; prompt veto 29,842; segment veto 5). The two veto thresholds take each variant by role. Known-answer canvases stay FP32 state (20,504 values). |
+| Non-dyadic literals | 14 instances (12 in the block, 2 in the part): VoltageNorm's 8/7 and the read gain 8 ln 8 / √r. Carried as **explicit FP32 row scales** with no code. As one-value role groups they failed bar 4 on ISA (44/51 grids, all fail-safe). |
+
+**Packed size.** The quantiser's codec (validated on the 10-skill D496 chain) packs 100,794 bits: 36,874 bipolar bits, 7,240 two-bit entries and 1,545 FP32 scales, in a 14,808-byte safetensors file. With the row-scale literal rule the certification report gives 100,790 bits for the COPY pack (4 fewer), the same 14,808-byte file, and 24 fewer bits over the stack; no separate receipt records these three numbers. No packed file of the D3456 stack was built; the five published members are the FP32 files the gates read.
+
+**Width.** D3456 is 0.5625 of the summed part widths. Layouts that share lanes across skill families (D2752 and below) fail. From-scratch training at D512 reached none of the 20 stage-1 reads (2026-12-02), so D512 is a learning result, not a smaller certified block.
+
+## 6. Limitations and open questions
+
+Preview block: ${final_reads} On the certified stack A5 and A6 pass (§5.3). The deciding protocol specifies both length extrapolation and unhalted stability: `${long_criterion}`; `${hold_criterion}`. ${ratios} An empirical noise threshold is neither a proof over all perturbations nor a confidence guarantee on adversarial inputs. ${science_limits} This package is intended for studying computation on these synthetic wires; it gives no natural-language or continual-learning guarantee.
+
+## 7. Prediction record
+
+The width criterion was that the narrower block retain the measured repair and quantisation behaviour as well as blank exactness. Table 3 keeps these tests separate. The predictions about late generalisation concern the students and their evaluation pools, not the hand-compiled weights.
+
+## Appendix A. Weights excerpt and reading
+
+`${excerpt_name}`, shape `${excerpt_shape}`, starts with `${excerpt_values}` in row-major order. This is the first named parameter in lexical order, taken from the reloaded archive in the round-trip test. It is an excerpt of stored coefficients, not a reconstruction of a dense matrix or an ablation.
+
+## Appendix B. Detailed evidence
+
+${cost} The [per-bin FLOP counts](../code/looped-canvas/evidence/flops-bins.json) give pass cost and total cost at need and both reads. The [per-bin G1 counts](../code/looped-canvas/evidence/g1-bins.json) keep normal and bypass apart. The [study tables](../code/looped-canvas/STUDIES.md) give the per-frame radii, worst retained margins and separate student comparisons. The [source map](../code/looped-canvas/evidence/observations.json) identifies each report, its SHA-256 and the source lines used. These are reported measurements; only the round trip and light reproduction were rerun for this package.

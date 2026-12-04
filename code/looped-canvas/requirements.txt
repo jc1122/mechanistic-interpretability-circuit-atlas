@@ -1,0 +1,4 @@
+# Use the CPU build of PyTorch. Exact versions tested: evidence/roundtrip.json.
+torch
+numpy
+safetensors

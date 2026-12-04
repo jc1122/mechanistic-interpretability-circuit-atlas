@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "manifest_sha256": "019c36d8b3c1054b1b17b82fe2ba56482f399ae23868a1fd69198a2ccf91f61a",
+  "original": {
+    "file_sha256": "198978aff0ccedf4a6c28f32b972275ad75213e2667cbe2ec4c9e305f17d725d",
+    "payload_sha256": "e7c31a9f846f38e69c0efbd0ecaa9e61e9152a433f7e72a23b42e5ab67babf6b",
+    "semantic_header_sha256": "0568e7e9c66259ca5d9c4b1edd9aba7b24518be821ba60bea082b61ccef1c615"
+  },
+  "reexport": {
+    "file_sha256": "97cf909567f23b254d557851d707d3a7739381e837cced31358243bed17cf3b1",
+    "payload_sha256": "e7c31a9f846f38e69c0efbd0ecaa9e61e9152a433f7e72a23b42e5ab67babf6b",
+    "semantic_header_sha256": "0568e7e9c66259ca5d9c4b1edd9aba7b24518be821ba60bea082b61ccef1c615"
+  },
+  "tensors": 148,
+  "member_tensors": {
+    "block": 148
+  },
+  "parameters": 165685,
+  "persistent_buffers": 65,
+  "architecture_equal": true,
+  "alias_topology_equal": true,
+  "metadata_equal": true,
+  "bitwise": true,
+  "excerpt": {
+    "name": "blocks.0.frames.bind.kv.key",
+    "shape": [
+      36,
+      1
+    ],
+    "first_values": [
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ]
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "blank-light/1",
+  "split": "val",
+  "route_seeds": [1, 2],
+  "bins": {
+    "copy": "n4", "reverse": "n4", "add_table": "t4", "s5_table": "t4", "z60_table": "t4",
+    "isa": "v2/s2", "bind": "n4", "count": "n4", "sort": "n4", "dyck": "n8/d2",
+    "chase": "m7/k4", "editdist": "1x1"
+  }
+}

@@ -15,7 +15,7 @@ Choose a task you recognise, then follow how the network computes and where the 
 
 ## What the evidence columns mean
 
-One row per entry, grouped as in the [README](README.md#entries). The atlas has 41 entries. Each linked article gives the task,
+One row per entry, grouped as in the [README](README.md#entries). Each linked article gives the task,
 evaluation examples, criterion, archive coverage and limitations. PART trains a stage on frozen hand-built parts; TRAIN trains the
 whole network from scratch ([rungs](GLOSSARY.md#the-three-rungs)). A seed is one training run; best/final snapshots are saved states,
 not independent runs. A mechanism-family count is not a solved-seed count. *(Screen)* marks preliminary rather than final evidence.
@@ -74,6 +74,7 @@ is task-specific. See [reuse guidance](README.md#reuse-and-reproducibility), [gl
 | [dyck-k-and-agreement](entries/dyck-k-and-agreement.md) | Recognise nesting; choose verb number | Partial pre-opener-state pointer; first-noun agreement shortcut | bracket trace TRAIN 10/10 exact; agreement 9/9 exact | partial: pointer's partner head unidentified | weights |
 | [counter-languages](entries/counter-languages.md) | Recognise three counting languages | Ratio counts and prefix violations; one final circuit fails complement | TRAIN answer only 10/10 exact on 2048 words; scratchpad 1/3 | partial: 9/10 verified; seed 7 readout only | weights |
 | [binding-coreference](entries/binding-coreference.md) | Resolve reflexive and pronoun references | One head attends to referent; state-copy readout substitutes | TRAIN answer-only run 1 3/30, run 2 4/10 exact; no final *(screen)* | readout only: every type-level complement fails | weights |
+| [looped-canvas](entries/looped-canvas.md) | Solve symbolic tasks on a shared canvas | Prompt flags select a skill frame; its soft output becomes the next draft | HAND certified stack: every gate on 12 of 12 skills, 1,024 rows per bin | —: learned closed form untested | weights |
 
 ## Symbolic mathematics
 

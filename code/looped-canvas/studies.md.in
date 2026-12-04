@@ -1,0 +1,63 @@
+# Looped canvas: study tables
+
+These are extracts of the named reports, not a rescore of the students. The [entry](../../entries/looped-canvas.md) explains the wires and the gates. The [source map](evidence/observations.json) gives the report SHA-256 and source range for each extract. A missing measurement, a cut-off run or a peek at an unfinished run is not a pass.
+
+## Merged block
+
+*Table B1. Per-skill reports for `${edition}`. A2 includes the deadline offset c and the number of applicable condition groups. A4 is the reference plus all tested grids; the minimum retained margin is relative to FP32 for the same bin and reader.*
+
+${margin_detail}
+
+*Table B2. Weight radii per frame. Brackets run from the last passing dose to the first failing dose. Gaussian noise and projected gradient descent (PGD) explore different directions. The scale-invariant ball (si, ASAM) scales perturbations by coefficient magnitude plus an offset. Breaks give upper bounds, not certified lower bounds.*
+
+${radii}
+
+For compute by geometry, see [per-bin FLOPs](evidence/flops-bins.json): `per_pass.dense` is the dense tick, `per_answer.dense` lists its total at need, twice need and four times need in that order. Counts depend on the layout and the length. They include the work of the ISA terminal comparator.
+
+## Compiled widths
+
+*Table B3. Every non-reference rung in the ladder build receipt. E1 counts bit-identical writable-row ticks and exact whole rows in the clean paired replay; it is not the quantisation panel.*
+
+${full_ladder}
+
+The main article's width table gives the actual robustness/quantisation reads at their reported grade. A passing E1 column with no A4 result does not fill the missing result. Width and parameter count need not move together: sharing an input column changes which stored parameter a reader sees after quantisation.
+
+## Single skills and mixtures
+
+*Table B4. Full mixture, matched noise-arm updates. Fresh/seen is the reported accuracy in percent, pp denotes percentage points, L2 is the weight norm. Kept and r90 are seen/fresh survival under weight noise and the largest tested dose retaining at least ninety percent of initially correct rows.*
+
+${scratch_noise}
+
+*Table B5. Single-skill students. F1 is fresh performance, F2 onset of generalisation; n is the length. A co-rising trajectory gains on seen and fresh rows together.*
+
+${sidecar_one}
+
+*Table B6. Joint training, merging from a shared checkpoint, and sequential addition of skills. The right column concerns the named skills, not the merged hand-built block. Budget-bound cells are censored.*
+
+${sidecar_mix}
+
+## Toy adder
+
+*Table B7. Alternative running-sum codes. The cell is the perturbation radius in units of the code norm. Readout and flag distinguish a final answer-margin test from a clean-up-margin test. IBP is an interval bound; analog denotes a read without a per-pass snap.*
+
+${toy_code}
+
+*Table B8. Learned toy-adder students. The onset and fresh columns use held-out digit pairs; the other columns use the all-pairs fits. T is the number of passes. CKA compares representations, not answers.*
+
+${toy_students}
+
+## Late generalisation
+
+*Table B9. Pool size, weight decay (WD) and the onset step on ordinary modular addition. K names a fixed pool of batch keys; fresh uses newly sampled rows. An asterisk marks a peek, not a landed receipt.*
+
+${pregrok_pool}
+
+*Table B10. Change of the in-run fresh-row radius from onset to the end of training under each optimisation regime. The final column counts runs where the reported sharpness estimate, λ, fell.*
+
+${grok_width}
+
+## Compound skills
+
+*Table B11. Mirror appends the reversal to the copy. AB drift starts from a copy/reverse student. ABR replays both old skills; ABL rejects an update window if it loses the old accuracy criterion. s1 and s2 are training seeds. Mirror examples and optimiser updates are different budgets.*
+
+${compound_replay}
